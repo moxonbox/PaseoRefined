@@ -2,6 +2,8 @@
 
 An unofficial plugin for the [Paseo](https://github.com/getpaseo/paseo) desktop app. It is not made, checked or supported by the Paseo project; its icon, a pale blue glass picture, has the shape of Paseo's logo only to show which app it is for.
 
+![Paseo Refined](plugin/assets/cover.jpg)
+[Watch the video](https://youtu.be/kOMjqSI1UKM)
 ![Refined UI: the sidebar with open tabs, usage gauges and a quick reply card, beside the Schedules chart](plugin/assets/screenshot-en.png)
 
 It has two switches. Both are off until you turn them on, and each works without the other.
