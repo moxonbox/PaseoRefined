@@ -1,0 +1,23 @@
+{
+  "id": "paseo-ui-enhanced",
+  "name": "Paseo Refined",
+  "icon": "assets/icon.png",
+  "description": "A refined interface and functions for Paseo.\nNew layout, Token saver, Quick Reply, Gantt chart scheduler and more.\nCompatible with Linux, macOS, Windows and other plugins.",
+  "media": [
+    "assets/cover.jpg",
+    "https://cdn.jsdelivr.net/gh/moxonbox/PaseoRefined@613eb74861459988d9f3f85bdacbb8311fd88629/promo-1080p60.mp4#t=0.3",
+    "assets/screenshot-en.png",
+    "assets/schedules.webp",
+    "assets/quick-reply.webp",
+    "assets/theme-compatibility.webp",
+    "assets/usage-and-hosts.webp",
+    "assets/sidebar.webp",
+    "assets/live-status.webp",
+    "assets/subagents.webp",
+    "assets/changes-and-commits.webp",
+    "assets/attachments.webp"
+  ],
+  "requirements": {
+    "paseo": ">=0.21.3 <1.0.0"
+  }
+}

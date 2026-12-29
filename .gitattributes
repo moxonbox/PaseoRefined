@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.7z binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.svg text
+*.ttf binary
+*.woff2 binary
+*.cmd text eol=crlf

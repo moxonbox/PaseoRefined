@@ -1,0 +1,92 @@
+Paseo Refined: License Notice and Additional Terms
+Effective Date: 2026-12-30
+
+Copyright (c) 2026 moxonbox
+
+Paseo Refined (the "Software"), including all plugin files, scripts, styles,
+documentation, and assets distributed by moxonbox (the "Owner"), excluding
+Third-Party Components described in Section 6, is free software: you may use,
+study, change, and share it under the terms of the GNU General Public License,
+version 3 only (the "GPL"; SPDX: GPL-3.0-only). The full text of the GPL is in
+the file LICENSE.txt beside this one.
+
+You may run the Software for any purpose, personal or commercial, and an
+organization may install and change it on its own devices for its employees and
+contractors. Changes that you keep to yourself need not be published.
+
+Sections 1 to 3 are additional terms under section 7 of the GPL. The other
+sections are notices and information. Nothing in this file takes away a right
+that the GPL gives you: if this file and the GPL conflict, the GPL applies.
+
+1. Additional Permissions
+In addition to the rights under the GPL, the Owner permits you to:
+(a) combine the Software with the Paseo desktop application and the components
+    shipped in it, and convey the result. The GPL continues to apply to the
+    Software; Paseo and its components remain under their own licenses; and
+(b) allow your Paseo daemon to serve the Software's installed runtime web
+    assets (CSS, JavaScript, and font files) automatically via Paseo's Web UI
+    to browsers accessing your Paseo instance, without giving the source code
+    or these texts along with them, as long as you did not change the Software.
+
+2. Additional Requirements (GPL section 7(b), 7(c), and 7(e))
+(a) Notices. Every copy that you convey must keep all copyright, license,
+    attribution, and third-party notices included in the Software, including
+    this file and the NOTICE file.
+(b) Changed versions. You must not misrepresent the origin of the Software. A
+    changed version that you convey must be marked as different from the
+    original, by a name and an icon of its own, and must not be presented as
+    made, approved, or supported by the Owner. You may say truthfully that it
+    is based on Paseo Refined.
+(c) Names and logos. No license or right is granted to use any trade names,
+    trademarks, service marks, or logos of the Owner or any third party. This
+    does not stop you from sharing unchanged copies as they are.
+
+3. Disclaimer of Warranty and Limitation of Liability
+In addition to sections 15 and 16 of the GPL:
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE OWNER
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF DATA, LOSS OF
+PROFITS, BUSINESS INTERRUPTION, OR SYSTEM FAILURE) ARISING OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR ITS LICENSE, HOWEVER CAUSED AND ON ANY THEORY
+OF LIABILITY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+4. Ownership, Termination, and Future Releases
+The copyright in the Software remains with the Owner. Section 8 of the GPL says
+when your rights end if you violate the license, and how you get them back. The
+Owner may offer future releases under other terms; a version that you received
+under this license stays under it.
+
+5. Source Code
+The source code is at https://github.com/moxonbox/PaseoRefined: the folder
+plugin/ is the plugin, and the folder adapter/ is the source of the files in
+plugin/server/generated/, which "node adapter/build-plugin.cjs" builds.
+
+6. Third-Party Components
+The Software incorporates, bundles, or modifies certain third-party components
+("Third-Party Components"), including modified portions of Paseo (Apache
+License 2.0), React Native for Web (MIT License), react-native-enriched-markdown
+(MIT License), Lucide icons (ISC License), Feather-derived icons (MIT License),
+and the Pretendard Variable font (SIL Open Font License 1.1).
+
+Each Third-Party Component remains governed solely by its own upstream license;
+the Owner's changes to such components are part of the Software. Nothing in this
+file restricts, overrides, or diminishes any rights granted to you under those
+third-party licenses. Complete third-party copyright notices, modification
+notices, and verbatim license texts are in the accompanying NOTICE file.
+
+7. No Affiliation
+Paseo Refined is an unofficial third-party plugin and is not created, endorsed,
+verified, or supported by the Paseo project.
+
+8. Governance, Feedback, and Contact
+This section concerns only the Owner's own repository and releases; it does not
+limit your right to change and share the Software. All development,
+integration, roadmap, and release decisions there remain solely with the Owner,
+and external code, documentation, or asset pull requests are not accepted. Bug
+reports, compatibility reports, feature suggestions, and license questions are
+welcome at https://github.com/moxonbox/PaseoRefined/issues.

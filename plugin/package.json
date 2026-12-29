@@ -1,0 +1,26 @@
+{
+  "name": "paseo-ui-enhanced",
+  "version": "1.0.0",
+  "description": "A refined interface and functions for Paseo.\nNew layout, Token saver, Quick Reply, Gantt chart scheduler and more.\nCompatible with Linux, macOS, Windows and other plugins.",
+  "author": "moxonbox",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moxonbox/PaseoRefined.git",
+    "directory": "plugin"
+  },
+  "type": "module",
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "LICENSE.txt",
+    "ADDITIONAL_TERMS.txt",
+    "NOTICE",
+    "index.client.tsx",
+    "index.server.ts",
+    "client/",
+    "server/",
+    "shared/",
+    "assets/"
+  ]
+}
