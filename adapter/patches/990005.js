@@ -242,34 +242,28 @@ function refreshNote({sourceLabel,report,refreshDeferred},failed,t){
 }
 // A line for each CLI that brought nothing new; for each of its accounts only where their answers differ. `notes`: report id -> refreshNote.
 function refreshLines(notes,accounts){
-  const all=[...notes].filter(([,note])=>note);
+  const all=[...notes];
   return [...new Set(all.filter(([,note])=>note.text).map(([id,{sourceLabel,text}])=>{
     const account=all.some(([,other])=>other.sourceLabel===sourceLabel&&other.text!==text)&&accounts.find(account=>account.key===id);
     return sourceLabel+" \u00b7 "+(account?fullName(account)+": ":"")+text;
   }))].join("\n");
-}
-function ReportRefresh({serverId,report,sink,onDone}){
-  const {refresh,refreshState}=r(3595).useReportRefresh(serverId,report);
-  React.useEffect(()=>{sink.current.set(report.id,{sourceId:report.sourceId,refresh});},[sink,report.id,report.sourceId,refresh]);
-  React.useEffect(()=>()=>{sink.current.delete(report.id);},[sink,report.id]);
-  React.useEffect(()=>{if(refreshState!=="pending")onDone(report,refreshState==="failed");},[refreshState]);
-  return null;
 }
 const UNANSWERED=65e3; // Paseo gives a request up after 60 s, which counts as an answer (failed); offline it waits without an end
 function UsageRail(){
   // Two hooks, both on every draw: with && the second was skipped once Settings hid the panel, and the rail was gone until a reload.
   const onScreen=r(d[23]).useRetainedPanelActive(),inFront=r(d[24]).useAppVisible(),shouldPoll=onScreen&&inFront,serverId=r(3619).useSidebarUsageHost().serverId;
   const query=React.useMemo(()=>({serverId,shouldPoll}),[serverId,shouldPoll]),reports=r(3595).useUsageHostReports(query).reports;
-  return jsx(UsageBoundary,{reports,children:jsx(UsageGauges,{serverId,reports})}); // the reports are read outside it: they go on coming while the gauges are down
+  return jsx(UsageBoundary,{reports,children:serverId?jsx(UsageGauges,{serverId,reports},serverId):null}); // the reports are read outside it: they go on coming while the gauges are down
 }
 function UsageGauges({serverId,reports}){
   const onPress=r(d[17]).useOpenSidebarUsage(),{t:translate}=r(637).useTranslation();
   const {preferences}=r(d[25]).useUsageDisplay(reports);
   const sources=React.useMemo(()=>r(d[26]).resolvePinnedUsage(reports,preferences,translate),[reports,preferences,translate]);
-  // RMB on any gauge force-refreshes the reports of every CLI that has a gauge (same mutation as the usage panel refresh).
-  const sink=React.useRef(new Map()),end=React.useRef(null);
+  // RMB on any gauge asks for everything anew, as the refresh button of Paseo's Usage page does: who is signed in, then the numbers. A refresh of each known report asked for the old account after a change of login, and failed.
+  const {view:{isRefreshing,refreshFailed},refresh:askPaseo}=r(3595).useHostUsage(serverId);
+  const asked=React.useRef(null),done=React.useRef(null),end=React.useRef(null);
   const toast=r(2583).useToast(),{i18n:usageI18n}=r(637).useTranslation();
-  const notes=React.useRef(new Map()),say=(text,more)=>{
+  const say=(text,more)=>{
     // A message that still stands from before the info box opened would lie under it: put it last (see refresh).
     const box=document.querySelector("#overlay-root>[data-paseo-toast-box]"),tip=document.querySelector('[data-testid="sidebar-cli-usage-tip"]');
     if(box&&tip&&box.compareDocumentPosition(tip)&4)box.parentNode.append(box);
@@ -279,22 +273,34 @@ function UsageGauges({serverId,reports}){
   const silent=(Array.isArray(reports)?reports:[]).filter(({id,report,lastSuccessful,defaultEnabled})=>report&&report.status!=="available"&&!lastSuccessful&&!sources.some(source=>source.key===id)&&(preferences?.cardVisibility?.[id]??defaultEnabled!==false))
     .map(entry=>({key:entry.id,sourceId:entry.sourceId,sourceName:entry.sourceLabel,accountName:r(d[21]).formatUsageAccountName(entry),icon:entry.icon,silent:entry.report.status}));
   const gauges=cliSources(sources,silent),accounts=gauges.flatMap(gauge=>gauge.accounts),refresh=()=>{
-    for(const [id,entry] of sink.current)if(accounts.some(account=>account.key===id)){notes.current.set(id,null);entry.refresh();}
-    const tell=()=>{if(notes.current.size)say(r(990007).qrStr(usageI18n,"usageRefreshing"),{durationMs:UNANSWERED});}; // Paseo's server took up to 18 s; the answer replaces it.
-    clearTimeout(end.current);end.current=setTimeout(()=>{for(const report of reports)if(notes.current.get(report.id)===null&&sink.current.has(report.id))onDone(report,true);},UNANSWERED);
+    asked.current??={reports,clis:gauges.map(gauge=>gauge.sourceId),again:isRefreshing}; // `again`: Paseo's own timed request is under way; it may answer with the accounts of a minute ago, and ours would only join it
+    askPaseo();
+    const tell=()=>{if(asked.current)say(r(990007).qrStr(usageI18n,"usageRefreshing"),{durationMs:UNANSWERED});}; // Paseo's server took up to 18 s; the answer replaces it.
+    clearTimeout(end.current);end.current=setTimeout(()=>done.current(true),UNANSWERED);
     if(document.querySelector('[data-testid="sidebar-cli-usage-tip"]'))tell();else setTimeout(tell,350); // CSS keeps the message off the info box only if that stands first; it opens 300 ms after the pointer came
   };
-  // One message when all have answered: who refused or failed, else that all are new.
-  const onDone=(report,failed)=>{
-    const all=notes.current;if(!all.has(report.id))return; // nobody asked
-    all.set(report.id,refreshNote(report,failed,translate));if([...all].some(([id,note])=>!note&&sink.current.has(id)))return;
-    const text=refreshLines(all,accounts),failure=[...all.values()].some(note=>note?.variant==="error");all.clear();
+  const late=({id,fetchedAt})=>asked.current.reports.some(old=>old.id===id&&old.fetchedAt===fetchedAt); // has not answered since the click
+  // One message when Paseo has answered: who refused or failed, else that all are new.
+  done.current=failed=>{
+    if(!asked.current)return; // nobody asked
+    // Who has a gauge, and a new account without numbers of a CLI that had one. After a failure only those that brought nothing.
+    const told=new Set([...accounts,...silent.filter(({sourceId})=>asked.current.clis.includes(sourceId))].map(({key})=>key));
+    const notes=new Map(reports.filter(({id})=>told.has(id)).map(report=>[report.id,refreshNote(report,failed&&late(report),translate)]));
+    asked.current=null;
+    const text=refreshLines(notes,accounts),failure=[...notes.values()].some(note=>note.variant==="error");
     if(text)say(text,{variant:failure?"error":"warning"});
+    else if(!accounts.length)say(translate("providerUsage.empty"),{variant:"warning"}); // the last account with a gauge is gone
     else say(r(990007).qrStr(usageI18n,"usageUpdated"),{variant:"success"});
   };
+  // All with a gauge have answered: a CLI without one (8 s seen) is not waited for. After a change of login the old account stays until the end.
+  React.useEffect(()=>{if(asked.current&&!asked.current.again&&!reports.some(report=>late(report)&&accounts.some(({key})=>key===report.id)))done.current();},[reports]);
+  React.useEffect(()=>{
+    if(isRefreshing)return;
+    if(asked.current?.again){asked.current={...asked.current,reports,again:false};askPaseo();}else done.current(refreshFailed);
+  },[isRefreshing,refreshFailed]);
+  React.useEffect(()=>()=>{asked.current=null;},[]); // gone, or another host's: nothing is said later
   return jsxs(UI.View,{testID:"sidebar-cli-usage",style:{alignItems:"center",gap:10},children:[
-    ...gauges.map(source=>jsx(CliUsage,{source,onPress,onRefresh:refresh},source.sourceId??source.key)),
-    ...(serverId&&Array.isArray(reports)?reports.map(report=>jsx(ReportRefresh,{serverId,report,sink,onDone},report.id)):[])]});
+    ...gauges.map(source=>jsx(CliUsage,{source,onPress,onRefresh:refresh},source.sourceId??source.key))]});
 }
 // React Native for web only lets colors through that it knows or that start with var(: the unused --paseo-none carries the color-mix.
 // One limit as a bar, as full as what is left. The percentage stands at its end: white over the filled part, in the bar's color over the empty one (the filled part is a second copy, cut to size).

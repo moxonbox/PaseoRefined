@@ -2,7 +2,27 @@
 
 What changed for people who use the plugin, newest first. In Paseo, **Version** on the plugin's page (Settings > Plugins > Paseo Refined) is the commit of this repository that you have, not the number used here.
 
-## 1.0.0 (2026-12-30)
+## 1.0.0b (2027-01-02)
+
+Tested with Paseo 0.23.1, 0.23.2 and 0.23.3 too.
+
+- **Card for a new version**: with Paseo 0.23.0 or newer, the left panel says when a new version of this plugin is out. Nothing installs by itself; × hides the card until the next version. For this, Refined UI now has Paseo ask the place you installed the plugin from (Paseo's list or GitHub) each time a window loads and once a day.
+- **Editor button**: with two or more editors, it shows their list when the pointer rests on it, also with one editor while the button stands for GitHub.
+- **Workspace menus**: "Archived agents" is in the ⋮ menu and the right-click menu of a workspace, "Review" and "Import session" are now in the right-click menu too.
+- **Folded side panels**: the gray bar that opens them is whole and easy to see on both sides.
+- **Sub-agents over the message box**: when they are in different states, each count has the sub-agent icon in the color of its state.
+- **Reload agent**: the chat's icon shimmers in its own color while its agent is reloaded.
+- **Fixed**: a click on "More actions" or "Hosts" keeps the menu open instead of closing it.
+- **Fixed**: after a change of account in Codex or Claude, a right click on a usage gauge brings the new account's numbers.
+- **Fixed**: "Delete all completed" leaves sub-agents alone that work again, wait for your answer, are about to go on, have a sub-agent at work or belong to another chat by then.
+- **Fixed**: if you delete a sub-agent whose own sub-agents are still at work or wait for you, these become normal chats. Before, they went on without being in any list.
+- **Fixed**: "Review" works for a workspace that has not been opened since Paseo started.
+- **Fixed**: menus and lists in the left panel: a message no longer covers an open menu, a long title no longer makes the list of archived agents very wide, and in a narrow window the ⋮ of a project no longer lies on its +. In a current browser (web UI) they open beside their button also when the panel is scrolled.
+- **Fixed**: Token saver's changes that stayed behind after the plugin was removed: install it again, turn Token saver on and off, and they are gone.
+- **Fixed**: Refined UI goes on at Paseo's start also when another program, such as a virus scanner, holds Paseo's page for a moment; and two Paseo servers on one Paseo folder can no longer lose that page.
+- **Fixed**: smaller things: the same names as in Paseo for a chat's status, one name for the right panel in each language, the Russian heading of the left panel, and the keyboard's place after the card for a new version is closed.
+
+## 1.0.0 (2026-12-30, tag v1.0.0a)
 
 First public release, for Paseo 0.21.3 to 0.21.6, 0.22.0 to 0.22.4 and 0.23.0.
 

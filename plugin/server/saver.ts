@@ -76,6 +76,8 @@ const LEAD_TOOLS = {
 };
 /** Tool groups few chats need; their descriptions cost tokens in each. */
 const GROUPS = ["schedules", "changeRequests", "browser"];
+/** Those of them that a new Paseo has on. */
+const PASEO_GROUPS = ["schedules", "changeRequests"];
 
 const profile = (id: string, name: string, provider: string, notes: string) => ({ id: `token-saver-${id}`, name: `${name} (Token saver)`, provider, notes });
 const LEAD_NOTES = "Lead with only the Paseo tools it needs. Orchestration, planning, delegation and synthesis.";
@@ -106,6 +108,8 @@ const UNLIMITED = { enabled: true, disabledTools: [] };
 const unlimited = (entry: Entry): Entry => ({ ...entry, paseoTools: UNLIMITED });
 /** No limits, or only what the token saver leaves behind. */
 const isFree = (entry?: Entry) => !entry?.paseoTools || isDeepStrictEqual(entry.paseoTools, UNLIMITED);
+/** Exactly these limits. Paseo merges inside `paseoTools`: an empty list may be left from the last switch-off. */
+const hasLimits = (value: Entry, entry?: Entry) => isDeepStrictEqual({ disabledTools: [], ...(entry?.paseoTools as Entry) }, { disabledTools: [], ...value });
 /** Its ids, as far as they are still exactly as left behind. */
 function leftovers(config: Config): string[] {
   const added = Object.values(SETUP).flatMap((one) => Object.entries(one.providers));
@@ -121,23 +125,33 @@ const usedBy = (profiles: Entry[], config: Config) => new Set([...profiles, ...(
 const accounts = ({ providers = {}, running = { providers } }: Config, base: string) =>
   Object.entries(running.providers ?? {}).filter(([id, one]) => id in providers && one.extends === base && one.instanceSettings).map(([id]) => id);
 
-/** What to change, skipping all the user already has; null when none of the providers is available. */
-export function plan(config: Config, available: string[]): Undo | null {
+/**
+ * What to change, skipping all the user already has; null when none of the providers is available. `adopt`: no switch-on is
+ * saved, so what is there exactly as onPatch() makes it was left behind (the plugin was removed while Paseo did not run it):
+ * the next switch-off takes it back too. A limit alone may be the user's own: it counts only next to one of our names.
+ */
+export function plan(config: Config, available: string[], adopt = false): Undo | null {
   const ids = Object.keys(SETUP).filter((id) => available.includes(id));
   if (!ids.length) return null;
   const providers = config.providers ?? {};
+  const isOurs = ([id, entry]: [string, Entry]) => adopt && isDeepStrictEqual(providers[id], entry);
+  const isLeft = (one: Entry) => adopt && !!config.agentProfiles?.some((other) => isDeepStrictEqual(other, one));
+  const behind = ids.filter((id) => SETUP[id].profiles.some(isLeft) || Object.entries(SETUP[id].providers).some(isOurs));
+  const isLimited = (base: string, entry?: Entry) => behind.includes(base) && hasLimits(SETUP[base].tools, entry);
   const left = leftovers(config);
   const taken = new Set((config.agentProfiles ?? []).map(({ id }) => id));
   const added = ids.flatMap((id) => Object.entries(SETUP[id].providers));
   // A name of ours that another provider of the user has: the profile that needs ours would start that one.
   const foreign = added.filter(([id, entry]) => id in providers && !left.includes(id) && !isDeepStrictEqual(providers[id], entry)).map(([id]) => id);
   return {
-    groups: GROUPS.filter((group) => config.tools?.groups?.[group] === true),
-    tools: ids
-      .flatMap((base) => [base, ...accounts(config, base)].map((id) => ({ id, created: !(id in providers), value: SETUP[base].tools })))
-      .filter(({ id }) => isFree(providers[id])),
-    providers: Object.fromEntries(added.filter(([id]) => !(id in providers) || left.includes(id))),
-    profiles: ids.flatMap((id) => SETUP[id].profiles).filter(({ id, provider }) => !taken.has(id) && !foreign.includes(provider as string)),
+    groups: behind.length && GROUPS.every((group) => config.tools?.groups?.[group] === false) ? PASEO_GROUPS : GROUPS.filter((group) => config.tools?.groups?.[group] === true),
+    tools: ids.flatMap((base) =>
+      [base, ...accounts(config, base)]
+        .filter((id) => isFree(providers[id]) || isLimited(base, providers[id]))
+        .map((id) => ({ id, created: !(id in providers) || (isLimited(base, providers[id]) && Object.keys(providers[id]).length === 1), value: SETUP[base].tools })),
+    ),
+    providers: Object.fromEntries(added.filter((one) => !(one[0] in providers) || left.includes(one[0]) || isOurs(one))),
+    profiles: ids.flatMap((id) => SETUP[id].profiles).filter((one) => isLeft(one) || (!taken.has(one.id) && !foreign.includes(one.provider as string))),
   };
 }
 
@@ -154,7 +168,7 @@ function fromOther({ tools, providers, profiles }: Undo): boolean {
 
 /** Whether all that `undo` says is still as plan() found it. */
 function fits(config: Config, undo: Undo): boolean {
-  const now = plan(config, Object.keys(SETUP))!;
+  const now = plan(config, Object.keys(SETUP), true)!;
   const within = (some: unknown[], all: unknown[]) => some.every((one) => all.some((other) => isDeepStrictEqual(one, other)));
   return (
     within(undo.groups, now.groups) &&
@@ -196,9 +210,7 @@ export function offPatches(config: Config, undo: Undo, inChats: (provider: strin
   // A patch cannot remove one key, so an entry that only loses its `paseoTools` is removed and added again.
   const restored: Record<string, Entry> = {};
   for (const { id, created, value } of undo.tools) {
-    // Paseo merges inside `paseoTools`: an empty list may be left from the last switch-off.
-    const isLimited = (one?: Entry) => isDeepStrictEqual({ disabledTools: [], ...(one?.paseoTools as Entry) }, { disabledTools: [], ...value });
-    if (!isLimited(providers[id]) && !(isLimited(loaded[id]) && isFree(providers[id]))) continue;
+    if (!hasLimits(value, providers[id]) && !(hasLimits(value, loaded[id]) && isFree(providers[id]))) continue;
     const { paseoTools, ...rest } = providers[id] ?? {};
     // Paseo 0.23 deletes the saved API key and folder of a provider that is removed, even when the same patch adds it again.
     // And an entry written by hand in an older form, which Paseo converts only when it loads its file, cannot be sent.
@@ -592,7 +604,8 @@ export function startSaver(server: PluginServerContext): () => Promise<void> {
     const { providers } = await paseo.providers.listAvailable();
     const config = await current(paseo);
     assertReadable(config, OURS);
-    return { undo: plan(config, providers.filter((one) => one.available).map((one) => one.provider)) };
+    const { undo } = await saved();
+    return { undo: plan(config, providers.filter((one) => one.available).map((one) => one.provider), !undo) };
   });
   /** Why switching on is not safe here; empty on the Paseo versions this plugin was made for. */
   async function problem(paseo: Paseo): Promise<string> {

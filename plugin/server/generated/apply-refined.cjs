@@ -213,9 +213,13 @@ function writeFile(dist, name, data, brotli, memo = newMemo()) {
   memo.done.add(name);
 }
 
-/** Deletes our files, or those that this version does not install. */
+/**
+ * Deletes our files, or those that this version does not install. Not a page that another daemon staged less than a minute ago: it may be
+ * renaming it to index.html right now, and Windows then carries out both renames on that one file, so Paseo's index.html would be gone.
+ */
 function sweep(dist, keep = []) {
-  for (const f of fs.readdirSync(dist)) if (STAGED_HTML.test(f) || (OURS.test(f) && !keep.includes(f))) discard(path.join(dist, f));
+  const isFresh = (f) => f !== staged("paseo-refined-index.html") && Date.now() - (fs.statSync(path.join(dist, f), { throwIfNoEntry: false })?.mtimeMs ?? 0) < 60e3;
+  for (const f of fs.readdirSync(dist)) if ((STAGED_HTML.test(f) && !isFresh(f)) || (OURS.test(f) && !keep.includes(f))) discard(path.join(dist, f));
 }
 
 /** Writes FILES and the tags (not yet while `memo.hold`). `brotli`: contents already compressed, optional. Returns false if the tags were there already, for the same files. */
@@ -543,7 +547,7 @@ function install(dist, assets) {
 }
 
 /**
- * For the daemon: `run` (sync) once; while Windows holds a file it writes, again every 100 ms for up to 2 s, waiting without
+ * For the daemon: `run` (sync) once; while Windows holds a file it reads or writes, again every 100 ms for up to 2 s, waiting without
  * blocking the daemon's thread. Each try leaves the old file or the whole new one; the last refusal is thrown as it came.
  */
 async function retryLocked(run) {
@@ -565,7 +569,7 @@ async function retryLocked(run) {
  * before the tags; true: the plugin is being taken off, so this ends there. A failure takes the files away again, unless the page asks for them.
  */
 async function installAsync(dist, assets, least = 0, leaves = async () => false) {
-  const ports = buildPorts(dist, assets);
+  const ports = await retryLocked(() => buildPorts(dist, assets));
   if (ports.on.length < least * (ports.on.length + Object.keys(ports.off).length)) return false;
   if (await leaves()) return true;
   try {
@@ -592,7 +596,7 @@ const removeAsync = (dist) => retryLocked(() => remove(dist));
  * retry writes the same bytes from memory and the build id stays.
  */
 async function repairAsync(dist, assets) {
-  const ports = installedPorts(dist, assets.hash);
+  const ports = await retryLocked(() => installedPorts(dist, assets.hash));
   if (!ports) return false;
   const memo = newMemo();
   await retryLocked(() => rewrite(dist, assets, ports, memo));

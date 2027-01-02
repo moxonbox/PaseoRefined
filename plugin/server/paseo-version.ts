@@ -7,7 +7,7 @@ import path from "node:path";
  * still fit. On all others the plugin loads, leaves the UI plain and still removes what it installed. The token saver switches
  * on outside this list only where Paseo's settings look as it knows them.
  */
-export const TESTED = ["0.21.3", "0.21.4", "0.21.5", "0.21.6", "0.22.0", "0.22.1", "0.22.2", "0.22.3", "0.22.4", "0.23.0"];
+export const TESTED = ["0.21.3", "0.21.4", "0.21.5", "0.21.6", "0.22.0", "0.22.1", "0.22.2", "0.22.3", "0.22.4", "0.23.0", "0.23.1", "0.23.2", "0.23.3"];
 
 function versionIn(file: string, name?: string): string | null {
   try {

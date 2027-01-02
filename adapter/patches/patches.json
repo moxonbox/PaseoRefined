@@ -74,6 +74,60 @@
    ],
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "42ea8e1ffbc90d7",
+     "edits": [
+      [
+       "\"#299f51\",statusDotDanger:\"#f12e2f\",statusDotWarning:\"#b37824\",statusDotRunning:\"#268ae0\"},S={statusDotSuccess:\"#35c264\",statusDotDanger:\"#f7796d\",statusDotWarning:\"#db932e\",statusDotRunning:\"#5caaf6\"",
+       "\"#70b78c\",statusDotDanger:\"#f12e2f\",statusDotWarning:\"#b37824\",statusDotRunning:\"#74a3d3\",diffAdded:\"#70b78c\",diffAddedText:\"#53a573\",diffRemoved:\"#d87a7a\",diffRemovedText:\"#d87a7a\",diffModified:\"#e0996d\"},S={statusDotSuccess:\"#83c39b\",statusDotDanger:\"#f7796d\",statusDotWarning:\"#db932e\",statusDotRunning:\"#7faeda\",diffAdded:\"#83c39b\",diffAddedText:\"#83c39b\",diffRemoved:\"#e08a8a\",diffRemovedText:\"#e08a8a\",diffModified:\"#e5a883\""
+      ],
+      [
+       "destructiveForeground:S,success:t.accent,...b(t.accent,.12)",
+       "destructiveForeground:S,success:h.statusDotSuccess,...b(\"#9abddf\"===t.accent?\"#396793\":t.accent,.12)"
+      ],
+      [
+       "accent:\"#20744A\",accentBright:\"#239956\",accentForeground:\"#ffffff\"",
+       "accent:\"#9abddf\",accentBright:\"#6899ca\",accentForeground:\"#18181b\""
+      ],
+      [
+       "surfaceSegmentThumb:t.surface3",
+       "surfaceSegmentThumb:{\"#363636\":\"#434343\",\"#202020\":\"#303030\"}[t.surface3]??t.surface3"
+      ],
+      [
+       "destructiveForeground:y,success:t.accent",
+       "destructiveForeground:y,success:S.statusDotSuccess"
+      ],
+      [
+       "\"#181B1A\",surface1:\"#1E2120\",surface2:\"#272A29\",surface3:\"#434645\",surface4:\"#595B5B\",surfaceSidebar:\"#141716\",foregroundMuted:\"#A1A5A4\",foregroundExtraMuted:\"#717574\"",
+       "\"#181818\",surface1:\"#1c1c1c\",surface2:\"#242424\",surface3:\"#363636\",surface4:\"#555555\",surfaceSidebar:\"#141414\",foreground:\"#ececec\",foregroundMuted:\"#a0a0a0\",foregroundExtraMuted:\"#858585\",border:\"#303030\",borderAccent:\"#424242\""
+      ],
+      [
+       "accent:\"#20744A\",accentBright:\"#7ccba0\",destructive:\"#c64f43\"",
+       "accent:\"#a2c2e2\",accentBright:\"#a2c2e2\",accentForeground:\"#18181b\",destructive:\"#c64f43\""
+      ],
+      [
+       "\"#141716\",terminalBrightBlack:\"#434645\"",
+       "\"#141414\",terminalBrightBlack:\"#555555\""
+      ],
+      [
+       "\"system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"",
+       "\"'Pretendard Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\""
+      ],
+      [
+       "\"#303030\",surface4:\"#454545\"",
+       "\"#202020\",surface4:\"#2d2d2d\""
+      ],
+      [
+       "accent:\"#20744A\",accentBright:\"#7ccba0\",destructive:\"#c44a4a\"",
+       "accent:\"#a2c2e2\",accentBright:\"#a2c2e2\",accentForeground:\"#18181b\",destructive:\"#c44a4a\""
+      ],
+      [
+       "swatch:\"#2D8B62\"",
+       "swatch:\"#9abddf\""
+      ]
+     ]
+    },
+    {
      "paseo": "0.23.0",
      "hash": "31c235789a42761c",
      "edits": [
@@ -315,6 +369,24 @@
    ],
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "2ef0a8187752f42c",
+     "edits": [
+      [
+       "offset:P,scrollable:R,",
+       "offset:-5===P?4:P,scrollable:R,"
+      ],
+      [
+       "L=Math.max(w-16,0)",
+       "L=Math.max(w-24,0)"
+      ],
+      [
+       "displayArea:{x:k,y:0,width:E,height:w}",
+       "displayArea:{x:k,y:0,width:E-8,height:w-8}"
+      ]
+     ]
+    },
+    {
      "paseo": "0.21.3",
      "hash": "bbe7c886e3408af2",
      "edits": [
@@ -347,6 +419,22 @@
      "{...j,accessibilityRole:ie,",
      "{...j,dataSet:\"default\"===D||\"destructive\"===D?{...j.dataSet,paseoFilled:\"true\"}:j.dataSet,accessibilityRole:ie,"
     ]
+   ],
+   "older": [
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "83a3def7fcb0139b",
+     "edits": [
+      [
+       "F,!z&&c?D:null,",
+       "F,"
+      ],
+      [
+       "{..._,accessibilityRole:$,",
+       "{..._,dataSet:\"default\"===O||\"destructive\"===O?{..._.dataSet,paseoFilled:\"true\"}:_.dataSet,accessibilityRole:$,"
+      ]
+     ]
+    }
    ]
   },
   "2144": {
@@ -370,6 +458,20 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "8a2b61d042c5623c",
+     "edits": [
+      [
+       "function n(t,n){const o=Math.max(r(d[0]).MIN_SIDEBAR_WIDTH,",
+       "function n(t,n){if(t===r(990006).RAIL_WIDTH)return t;const o=Math.max(r(d[0]).MIN_SIDEBAR_WIDTH,"
+      ],
+      [
+       "e.solveShellLayout=function(n,l){const W=",
+       "e.solveShellLayout=function(n,l){return r(990006).solveWithRail(e.__stockSolveShellLayout,n,l)},e.__stockSolveShellLayout=function(n,l){const W="
+      ]
+     ]
+    },
     {
      "paseo": "0.21.3",
      "hash": "47d4feb63274a772",
@@ -854,6 +956,16 @@
    ],
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "3967d75f5f13597",
+     "edits": [
+      [
+       "'system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif'",
+       "'\"Pretendard Variable\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif'"
+      ]
+     ]
+    },
+    {
      "paseo": "0.21.4",
      "hash": "9b704775bd56c235",
      "edits": [
@@ -881,7 +993,7 @@
     ],
     [
      "function Z(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,",
-     "function Z(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,paseoPanelFlag=r(990007).useFlag(\"panel-toast\",!f),"
+     "function Z(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,paseoPanelFlag=r(990007).useFlag(\"panel-toast\",!f),paseoMenuFlag=r(990007).useMenuFlag(),"
     ],
     [
      "(0,u.jsx)(r(d[16]).View,{style:J.surface,testID:C,accessibilityRole:\"alert\",children:L})",
@@ -903,7 +1015,7 @@
       ],
       [
        "function Z(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,",
-       "function Z(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,paseoPanelFlag=r(990007).useFlag(\"panel-toast\",!f),"
+       "function Z(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,paseoPanelFlag=r(990007).useFlag(\"panel-toast\",!f),paseoMenuFlag=r(990007).useMenuFlag(),"
       ],
       [
        "(0,u.jsx)(r(d[16]).View,{style:J.surface,testID:C,accessibilityRole:\"alert\",children:L})",
@@ -925,7 +1037,7 @@
       ],
       [
        "function V(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,",
-       "function V(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,paseoPanelFlag=r(990007).useFlag(\"panel-toast\",!f),"
+       "function V(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,paseoPanelFlag=r(990007).useFlag(\"panel-toast\",!f),paseoMenuFlag=r(990007).useMenuFlag(),"
       ],
       [
        "(0,u.jsx)(r(d[19]).View,{style:B.surface,testID:j,accessibilityRole:\"alert\",children:L})",
@@ -950,7 +1062,7 @@
       ],
       [
        "function G(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,",
-       "function G(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,paseoPanelFlag=r(990007).useFlag(\"panel-toast\",!f),"
+       "function G(e){const n=(0,r(d[12]).c)(29),{toast:s,visible:l,style:c,boundaryStyle:f,onPointerEnter:p,onPointerLeave:_,onExited:y}=e,paseoPanelFlag=r(990007).useFlag(\"panel-toast\",!f),paseoMenuFlag=r(990007).useMenuFlag(),"
       ],
       [
        "(0,u.jsx)(r(d[20]).View,{style:B.surface,testID:j,accessibilityRole:\"alert\",children:N})",
@@ -1000,6 +1112,10 @@
     [
      "erIcon)(c.provider,o.serve",
      "erIcon)(r(990007).modelIconProvider(c.model,r(990007).modelIconProvider(c.configuredModel,c.provider)),o.serve"
+    ],
+    [
+     "u[5]=p):p=u[5];return p}",
+     "u[5]=p):p=u[5];return r(990007).useReloadLook(p,t,o)}"
     ]
    ]
   },
@@ -1069,6 +1185,62 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3",
+     "hash": "9586e45842e01ad8",
+     "edits": [
+      [
+       "color:\"white\"}):(0,S.jsx)(s.default,{size:n,color:\"white\",fill:\"white\"})",
+       "color:\"var(--colors-surface0)\"}):(0,S.jsx)(s.default,{size:n,color:\"var(--colors-surface0)\",fill:\"var(--colors-surface0)\"})"
+      ],
+      [
+       "testID:\"staged-provider-switch-banner\",children:",
+       "testID:\"staged-provider-switch-banner\",ref:r(990007).switchRow,children:"
+      ],
+      [
+       ".create(e=>({bor",
+       ".create(layoutTheme=>r(990002).applyDesktopLayout((e=>({bor"
+      ],
+      [
+       "palette.red[600],alignIt",
+       "foreground,alignIt"
+      ],
+      [
+       ":[0]}})),ie=(0,r",
+       ":[0]}}))(layoutTheme),layoutTheme,5177)),ie=(0,r"
+      ]
+     ]
+    },
+    {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "493365f8160c6e5c",
+     "edits": [
+      [
+       "color:\"white\"}):(0,S.jsx)(o.default,{size:n,color:\"white\",fill:\"white\"})",
+       "color:\"var(--colors-surface0)\"}):(0,S.jsx)(o.default,{size:n,color:\"var(--colors-surface0)\",fill:\"var(--colors-surface0)\"})"
+      ],
+      [
+       "testID:\"staged-provider-switch-banner\",children:",
+       "testID:\"staged-provider-switch-banner\",ref:r(990007).switchRow,children:"
+      ],
+      [
+       "{style:so,onLayout:bo",
+       "{style:so,dataSet:on?void 0:{chatRailLane:\"true\"},onLayout:bo"
+      ],
+      [
+       ".create(e=>({bor",
+       ".create(layoutTheme=>r(990002).applyDesktopLayout((e=>({bor"
+      ],
+      [
+       "palette.red[600],alignIt",
+       "foreground,alignIt"
+      ],
+      [
+       ":[0]}})),ie=(0,r",
+       ":[0]}}))(layoutTheme),layoutTheme,5177)),ie=(0,r"
+      ]
+     ]
+    },
     {
      "paseo": "0.23.0",
      "hash": "29666627b576b063",
@@ -1499,6 +1671,16 @@
    ],
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "a617e8d64d86e24a",
+     "edits": [
+      [
+       "SheetHeaderIconButton,{icon:\"settings\",",
+       "SheetHeaderIconButton,{icon:\"more\","
+      ]
+     ]
+    },
+    {
      "paseo": "0.21.3",
      "hash": "4e4365142e262e04",
      "edits": [
@@ -1754,6 +1936,186 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3",
+     "hash": "6af02c821aa5de2a",
+     "edits": [
+      [
+       "(Ee),Ve=(0,r(_d[13]).toolbarGlyp",
+       "(Ee),Ve=globalThis.__paseoRefined.desktopLook&&!Ee?{...(0,r(_d[13]).toolbarGlyp"
+      ],
+      [
+       "e).icon,We=r(_d[13]",
+       "e).icon,size:20}:(0,r(_d[13]).toolbarGlyphsFor)(Ke).icon,We=globalThis.__paseoRefined.desktopLook&&!Ee?20:r(_d[13]"
+      ],
+      [
+       "minHeight:r(_d[51]).composerMinInputHeight,maxHeight",
+       "minHeight:globalThis.__paseoRefined.desktopLook&&!Ee?40:r(_d[51]).composerMinInputHeight,maxHeight"
+      ],
+      [
+       "ginLeft:-(0,r(_d",
+       "ginLeft:globalThis.__paseoRefined.desktopLook&&!Ee?0:-(0,r(_d"
+      ],
+      [
+       "inRight:-(0,r(_d",
+       "inRight:globalThis.__paseoRefined.desktopLook&&!Ee?0:-(0,r(_d"
+      ],
+      [
+       "Ke,Zn,Nn]),qn=(0",
+       "Ke,Zn,Nn,Ee]),qn=(0"
+      ],
+      [
+       ").View,{style:Pe",
+       ").View,{testID:\"paseo-composer-toolbar\",style:Pe"
+      ],
+      [
+       "]}),!Pe&&(0,h.jsxs",
+       "?(0,h.jsx"
+      ],
+      [
+       "style:oe.rightButtonGroup,children:[",
+       "testID:\"paseo-composer-options\",style:oe.agentControlsSlot,children:(0,h.jsx)((globalThis.__paseoBeforeVoice??=(0,r(46).createContext)(null)).Provider,{value:ae??null,children:re})}):null]}),!Pe&&(0,h.jsxs)(r(_d[15]).View,{style:oe.rightButtonGroup,children:[re?(0,h.jsx)(r(990007).RingFallback,{children:ae}):"
+      ],
+      [
+       ".create(e=>({con",
+       ".create(layoutTheme=>r(990002).applyDesktopLayout((e=>({con"
+      ],
+      [
+       ".colors.surface1,borderW",
+       ".colors.surface0,borderW"
+      ],
+      [
+       "border,borderRadius:r(_d[54]).COMPOSER_CORNER_RADIUS",
+       "border,borderRadius:18,...r(352).isWeb?{boxShadow:\"0 1px 6px rgba(0,0,0,0.06)\"}:{}"
+      ],
+      [
+       "\"border-color\"",
+       "\"border-color, box-shadow\""
+      ],
+      [
+       ".colors.borderFocus,uni__de",
+       ".colors.border,...r(352).isWeb?{boxShadow:\"0 4px 18px rgba(0,0,0,0.12)\"}:{},uni__de"
+      ],
+      [
+       "es:[0]},leftButtonGroup:{minWid",
+       "es:[0]},agentControlsSlot:{minWid"
+      ],
+      [
+       "exGrow:1,flexDir",
+       "exGrow:1},leftButtonGroup:{minWidth:0,flexShrink:1,flexGrow:1,flexDir"
+      ],
+      [
+       "_SIZE,borderRadius:e.borderRadius.full,backgroundColor:e.colors.accent,alignItems:\"center\",justifyContent:\"center\",uni__dependencies:[",
+       "_SIZE,borderRadius:e.borderRadius.full,backgroundColor:e.colors.foreground,alignItems:\"center\",justifyContent:\"center\",uni__dependencies:["
+      ],
+      [
+       "ng[3],borderRadius:e.borderRadius.full,backgroundColor:e.colors.accent,alignItems:\"center\",justifyContent:\"center\",uni__dependencies:[",
+       "ng[3],borderRadius:e.borderRadius.full,backgroundColor:e.colors.foreground,alignItems:\"center\",justifyContent:\"center\",uni__dependencies:["
+      ],
+      [
+       ".colors.accentForeground,uni__de",
+       ".colors.surface0,uni__de"
+      ],
+      [
+       "om:0}})),ie=(0,r",
+       "om:0}}))(layoutTheme),layoutTheme,5266)),ie=(0,r"
+      ],
+      [
+       ".colors.accentForeground})}",
+       ".colors.surface0})}"
+      ]
+     ]
+    },
+    {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "b8d2d3cb77fa273",
+     "edits": [
+      [
+       "(Fe),He=(0,r(_d[13]).toolbarGlyp",
+       "(Fe),He=globalThis.__paseoRefined.desktopLook&&!Fe?{...(0,r(_d[13]).toolbarGlyp"
+      ],
+      [
+       "e).icon,ze=r(_d[13]",
+       "e).icon,size:20}:(0,r(_d[13]).toolbarGlyphsFor)(We).icon,ze=globalThis.__paseoRefined.desktopLook&&!Fe?20:r(_d[13]"
+      ],
+      [
+       "minHeight:r(_d[52]).composerMinInputHeight,maxHeight",
+       "minHeight:globalThis.__paseoRefined.desktopLook&&!Fe?40:r(_d[52]).composerMinInputHeight,maxHeight"
+      ],
+      [
+       "ginLeft:-(0,r(_d",
+       "ginLeft:globalThis.__paseoRefined.desktopLook&&!Fe?0:-(0,r(_d"
+      ],
+      [
+       "inRight:-(0,r(_d",
+       "inRight:globalThis.__paseoRefined.desktopLook&&!Fe?0:-(0,r(_d"
+      ],
+      [
+       "We,qn,Yn]),Xn=(0",
+       "We,qn,Yn,Fe]),Xn=(0"
+      ],
+      [
+       ").View,{style:Ke",
+       ").View,{testID:\"paseo-composer-toolbar\",style:Ke"
+      ],
+      [
+       "]}),!Ke&&(0,h.jsxs",
+       "?(0,h.jsx"
+      ],
+      [
+       "style:se.rightButtonGroup,children:[",
+       "testID:\"paseo-composer-options\",style:se.agentControlsSlot,children:(0,h.jsx)((globalThis.__paseoBeforeVoice??=(0,r(46).createContext)(null)).Provider,{value:le??null,children:ce})}):null]}),!Ke&&(0,h.jsxs)(r(_d[15]).View,{style:se.rightButtonGroup,children:[ce?(0,h.jsx)(r(990007).RingFallback,{children:le}):"
+      ],
+      [
+       ".create(e=>({con",
+       ".create(layoutTheme=>r(990002).applyDesktopLayout((e=>({con"
+      ],
+      [
+       ".colors.surface1,borderW",
+       ".colors.surface0,borderW"
+      ],
+      [
+       "border,borderRadius:r(_d[55]).COMPOSER_CORNER_RADIUS",
+       "border,borderRadius:18,...r(352).isWeb?{boxShadow:\"0 1px 6px rgba(0,0,0,0.06)\"}:{}"
+      ],
+      [
+       "\"border-color\"",
+       "\"border-color, box-shadow\""
+      ],
+      [
+       ".colors.borderFocus,uni__de",
+       ".colors.border,...r(352).isWeb?{boxShadow:\"0 4px 18px rgba(0,0,0,0.12)\"}:{},uni__de"
+      ],
+      [
+       "es:[0]},leftButtonGroup:{minWid",
+       "es:[0]},agentControlsSlot:{minWid"
+      ],
+      [
+       "exGrow:1,flexDir",
+       "exGrow:1},leftButtonGroup:{minWidth:0,flexShrink:1,flexGrow:1,flexDir"
+      ],
+      [
+       "_SIZE,borderRadius:e.borderRadius.full,backgroundColor:e.colors.accent,alignItems:\"center\",justifyContent:\"center\",uni__dependencies:[",
+       "_SIZE,borderRadius:e.borderRadius.full,backgroundColor:e.colors.foreground,alignItems:\"center\",justifyContent:\"center\",uni__dependencies:["
+      ],
+      [
+       "ng[3],borderRadius:e.borderRadius.full,backgroundColor:e.colors.accent,alignItems:\"center\",justifyContent:\"center\",uni__dependencies:[",
+       "ng[3],borderRadius:e.borderRadius.full,backgroundColor:e.colors.foreground,alignItems:\"center\",justifyContent:\"center\",uni__dependencies:["
+      ],
+      [
+       ".colors.accentForeground,uni__de",
+       ".colors.surface0,uni__de"
+      ],
+      [
+       "om:0}})),re=(0,r",
+       "om:0}}))(layoutTheme),layoutTheme,5266)),re=(0,r"
+      ],
+      [
+       ".colors.accentForeground})}",
+       ".colors.surface0})}"
+      ]
+     ]
+    },
     {
      "paseo": "0.23.0",
      "hash": "ab109d8091c80a64",
@@ -2480,6 +2842,40 @@
    ],
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "eac72a13b1cc91c7",
+     "edits": [
+      [
+       "),c?null:(0,n.jsx)(r(d[38]).SidebarCalloutSlot,{})",
+       "),(0,n.jsx)(r(990007).QuickReplyDock,{},\"paseo-quick-reply\"),c?null:(0,n.jsx)(r(d[38]).SidebarCalloutSlot,{})"
+      ],
+      [
+       "const Me=Ve,",
+       "const docked=r(990006).useKeptDock(u.placement),Me=Ve,"
+      ],
+      [
+       "t[142]=tt):tt=t[142],tt});",
+       "t[142]=tt):tt=t[142],!c&&docked?(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(r(d[41]).RetainedPanelActivity,{active:s,children:(0,n.jsx)(RefinedDesktopSidebar,{active:s,layout:u,labels:le,closeSidebar:h,onAddProject:D,onArchived:G,onPlugins:M,onImportSession:v,onSettings:T,onAddHost:L,onManageHosts:N,onOpenHostSettings:H,parentGestureRef:xe})}),j]}):tt});function RefinedRail(props){const topInset=props.layout.insets.top;return(0,n.jsx)(r(d[63]).UsageSidebarRoot,{children:(0,n.jsx)(r(990005).SidebarRail,{labels:props.labels,topInset,onSettings:props.onSettings,onBeforeNavigate:props.closeSidebar,hosts:(0,n.jsx)(T,{label:props.labels.hosts,onAddHost:props.onAddHost,onManageHosts:props.onManageHosts,onOpenHostSettings:props.onOpenHostSettings}),menu:(0,n.jsx)(r(d[61]).SidebarFooterOverflowMenu,{rail:true,actions:[\"add-project\",\"usage\",\"archived\",\"plugins\",\"help\"],entries:[\"add-project\",\"usage\",\"archived\",\"plugins\",\"help\"].map(action=>({kind:\"action\",action})),labels:props.labels,onAddProject:props.onAddProject,onArchived:props.onArchived,onPlugins:props.onPlugins,onImportSession:props.onImportSession,onSettings:props.onSettings,onAddHost:props.onAddHost,onManageHosts:props.onManageHosts,onOpenHostSettings:props.onOpenHostSettings})})})}function RefinedDesktopSidebar(props){const{theme}=(0,r(d[10]).useUnistyles)(),viewport=(0,r(d[18]).useViewportSnapshot)(),callout=(0,r(3276).useActiveSidebarCallout)();r(990007).useFlag(\"panel\",props.active);r(990007).useFlag(\"panel-callout\",props.active&&String(callout?.testID??\"\").includes(\"callout\"));return(0,n.jsx)(r(990006).LeftSidebarFrame,{width:props.layout.width,viewportWidth:Math.max(0,viewport.width-viewport.safeArea.left-viewport.safeArea.right),topInset:props.layout.insets.top,active:props.active,rail:(0,n.jsx)(RefinedRail,props),children:(0,n.jsx)(r(990005).PanelContext.Provider,{value:!0,children:(0,n.jsxs)(r(d[13]).View,{testID:\"paseo-sidebar-panel\",style:{flex:1,minHeight:0,paddingHorizontal:0,backgroundColor:theme.colors.surfaceSidebar,borderRightWidth:1,borderRightColor:theme.colors.border},children:[(0,n.jsx)(r(990005).TopRow,{}),(0,n.jsx)(r(d[37]).SidebarListTopScrimProvider,{height:0,children:(0,n.jsx)(y,{active:props.active,closeSidebar:props.closeSidebar,leading:void 0,onAddProject:props.onAddProject,onImportSession:props.onImportSession,parentGestureRef:props.parentGestureRef})}),(0,n.jsx)(r(990005).PluginItems,{onBeforeNavigate:props.closeSidebar}),(0,n.jsx)(r(d[13]).View,{dataSet:{paseoCalloutSlot:\"true\"},style:{display:\"contents\"},children:(0,n.jsx)(r(d[38]).SidebarCalloutSlot,{})})]})})})}"
+      ],
+      [
+       "b=(0,o.useRef)(null),[p,h]=(0,o.useState)(!1);let S;",
+       "b=(0,o.useRef)(null),{open:p,onOpenChange:h,hover}=r(990007).useHoverMenu(\"sidebar-hosts-trigger\",s);let S;"
+      ],
+      [
+       "t[8]=v,t[9]=I):I=t[9],I}function L(e)",
+       "t[8]=v,t[9]=I):I=t[9],(0,n.jsx)(r(d[13]).View,{...hover,style:{display:\"contents\"},children:I})}function L(e)"
+      ],
+      [
+       "U=r(d[10]).StyleSheet.create(e=>({sidebarHeaderGroup:",
+       "U=r(d[10]).StyleSheet.create(layoutTheme=>r(990002).applyDesktopLayout((e=>({sidebarHeaderGroup:"
+      ],
+      [
+       "footerRowsSpacer:{height:e.borderWidth[1],uni__dependencies:[0]}}))",
+       "footerRowsSpacer:{height:e.borderWidth[1],uni__dependencies:[0]}}))(layoutTheme),layoutTheme,4974))"
+      ]
+     ]
+    },
+    {
      "paseo": "0.21.4",
      "needs": [
       3669,
@@ -3045,7 +3441,7 @@
     ],
     [
      "(ue=(0,u.jsxs)(r(d[20]).View,{style:C.workspaceRowContent,children:[le,de]}),t[62]=le,t[63]=de,t[64]=ue):ue=t[64],ue});function _(e){",
-     "(ue=(0,u.jsxs)(r(d[20]).View,{dataSet:{paseoWorkspaceContent:\"true\",paseoWorkspaceKeys:de?\"true\":void 0},style:C.workspaceRowContent,children:[le,de]}),t[62]=le,t[63]=de,t[64]=ue):ue=t[64],(0,u.jsx)(r(990007).WorkspaceMenuOwner,{workspace:o,children:ue})});function RefinedTrailingOverlay({workspace,visible,scrimBackdrop,workspaceKey,onArchiveButtonPress,showArchiveIndicator=false,indicatorLabel,children}){const{t:translate}=(0,r(d[34]).useTranslation)();const scrim=scrimBackdrop&&(showArchiveIndicator||visible&&children)?(0,u.jsx)(r(d[35]).TrailingActionScrim,{backdrop:scrimBackdrop,width:showArchiveIndicator?r(d[35]).SCRIM_WIDTH:onArchiveButtonPress?r(d[35]).SCRIM_WIDTH+r(d[36]).ARCHIVE_BUTTON_FOOTPRINT:r(d[35]).SCRIM_WIDTH,overhang:r(d[32]).TRAILING_TEXT_OVERHANG,testID:\"sidebar-workspace-trailing-scrim\"}):null;const archive=!showArchiveIndicator&&onArchiveButtonPress?(0,u.jsx)(r(d[36]).SidebarWorkspaceArchiveButton,{workspaceKey,onArchive:onArchiveButtonPress}):null;const menu=showArchiveIndicator?(0,u.jsx)(r(d[20]).View,{style:C.archivingSpinnerSlot,children:(0,u.jsx)(b,{size:14,uniProps:w,accessibilityLabel:indicatorLabel??translate(\"sidebar.workspace.actions.archiving\")})}):children;return(0,u.jsxs)(u.Fragment,{children:[scrim,(0,u.jsx)(r(990007).WorkspaceActionTrack,{workspace,visible,pending:showArchiveIndicator,style:D.trailingActionOverlay,archive,menu})]})}function _(e){"
+     "(ue=(0,u.jsxs)(r(d[20]).View,{dataSet:{paseoWorkspaceContent:\"true\",paseoWorkspaceKeys:de?\"true\":void 0},style:C.workspaceRowContent,children:[le,de]}),t[62]=le,t[63]=de,t[64]=ue):ue=t[64],ue});function RefinedTrailingOverlay({workspace,visible,scrimBackdrop,workspaceKey,onArchiveButtonPress,showArchiveIndicator=false,indicatorLabel,children}){const{t:translate}=(0,r(d[34]).useTranslation)();const scrim=scrimBackdrop&&(showArchiveIndicator||visible&&children)?(0,u.jsx)(r(d[35]).TrailingActionScrim,{backdrop:scrimBackdrop,width:showArchiveIndicator?r(d[35]).SCRIM_WIDTH:onArchiveButtonPress?r(d[35]).SCRIM_WIDTH+r(d[36]).ARCHIVE_BUTTON_FOOTPRINT:r(d[35]).SCRIM_WIDTH,overhang:r(d[32]).TRAILING_TEXT_OVERHANG,testID:\"sidebar-workspace-trailing-scrim\"}):null;const archive=!showArchiveIndicator&&onArchiveButtonPress?(0,u.jsx)(r(d[36]).SidebarWorkspaceArchiveButton,{workspaceKey,onArchive:onArchiveButtonPress}):null;const menu=showArchiveIndicator?(0,u.jsx)(r(d[20]).View,{style:C.archivingSpinnerSlot,children:(0,u.jsx)(b,{size:14,uniProps:w,accessibilityLabel:indicatorLabel??translate(\"sidebar.workspace.actions.archiving\")})}):children;return(0,u.jsxs)(u.Fragment,{children:[scrim,(0,u.jsx)(r(990007).WorkspaceActionTrack,{workspace,visible,pending:showArchiveIndicator,style:D.trailingActionOverlay,archive,menu})]})}function _(e){"
     ],
     [
      "(0,u.jsx)(r(d[20]).View,{style:C.titleLineBadge,children:(0,u.jsx)(r(d[25]).WorkspaceWaitingCount,{count:n,testID:`sidebar-workspace-waiting-count-${o}`})})",
@@ -3147,7 +3543,7 @@
       ],
       [
        "(de=(0,u.jsxs)(r(d[20]).View,{style:R.workspaceRowContent,children:[ae,le]}),t[55]=ae,t[56]=le,t[57]=de):de=t[57],de});function f(e){",
-       "(de=(0,u.jsxs)(r(d[20]).View,{dataSet:{paseoWorkspaceContent:\"true\",paseoWorkspaceKeys:le?\"true\":void 0},style:R.workspaceRowContent,children:[ae,le]}),t[55]=ae,t[56]=le,t[57]=de):de=t[57],(0,u.jsx)(r(990007).WorkspaceMenuOwner,{workspace:o,children:de})});function RefinedTrailingOverlay({workspace,visible,scrimBackdrop,workspaceKey,onArchiveButtonPress,showArchiveIndicator=false,indicatorLabel,children}){const{t:translate}=(0,r(d[34]).useTranslation)();const scrim=scrimBackdrop&&(showArchiveIndicator||visible&&children)?(0,u.jsx)(r(d[35]).TrailingActionScrim,{backdrop:scrimBackdrop,width:showArchiveIndicator?r(d[35]).SCRIM_WIDTH:onArchiveButtonPress?r(d[35]).SCRIM_WIDTH+r(d[36]).ARCHIVE_BUTTON_FOOTPRINT:r(d[35]).SCRIM_WIDTH,overhang:r(d[32]).TRAILING_TEXT_OVERHANG,testID:\"sidebar-workspace-trailing-scrim\"}):null;const archive=!showArchiveIndicator&&onArchiveButtonPress?(0,u.jsx)(r(d[36]).SidebarWorkspaceArchiveButton,{workspaceKey,onArchive:onArchiveButtonPress}):null;const menu=showArchiveIndicator?(0,u.jsx)(r(d[20]).View,{style:R.archivingSpinnerSlot,children:(0,u.jsx)(b,{size:14,uniProps:w,accessibilityLabel:indicatorLabel??translate(\"sidebar.workspace.actions.archiving\")})}):children;return(0,u.jsxs)(u.Fragment,{children:[scrim,(0,u.jsx)(r(990007).WorkspaceActionTrack,{workspace,visible,pending:showArchiveIndicator,style:j.trailingActionOverlay,archive,menu})]})}function f(e){"
+       "(de=(0,u.jsxs)(r(d[20]).View,{dataSet:{paseoWorkspaceContent:\"true\",paseoWorkspaceKeys:le?\"true\":void 0},style:R.workspaceRowContent,children:[ae,le]}),t[55]=ae,t[56]=le,t[57]=de):de=t[57],de});function RefinedTrailingOverlay({workspace,visible,scrimBackdrop,workspaceKey,onArchiveButtonPress,showArchiveIndicator=false,indicatorLabel,children}){const{t:translate}=(0,r(d[34]).useTranslation)();const scrim=scrimBackdrop&&(showArchiveIndicator||visible&&children)?(0,u.jsx)(r(d[35]).TrailingActionScrim,{backdrop:scrimBackdrop,width:showArchiveIndicator?r(d[35]).SCRIM_WIDTH:onArchiveButtonPress?r(d[35]).SCRIM_WIDTH+r(d[36]).ARCHIVE_BUTTON_FOOTPRINT:r(d[35]).SCRIM_WIDTH,overhang:r(d[32]).TRAILING_TEXT_OVERHANG,testID:\"sidebar-workspace-trailing-scrim\"}):null;const archive=!showArchiveIndicator&&onArchiveButtonPress?(0,u.jsx)(r(d[36]).SidebarWorkspaceArchiveButton,{workspaceKey,onArchive:onArchiveButtonPress}):null;const menu=showArchiveIndicator?(0,u.jsx)(r(d[20]).View,{style:R.archivingSpinnerSlot,children:(0,u.jsx)(b,{size:14,uniProps:w,accessibilityLabel:indicatorLabel??translate(\"sidebar.workspace.actions.archiving\")})}):children;return(0,u.jsxs)(u.Fragment,{children:[scrim,(0,u.jsx)(r(990007).WorkspaceActionTrack,{workspace,visible,pending:showArchiveIndicator,style:j.trailingActionOverlay,archive,menu})]})}function f(e){"
       ],
       [
        "(0,u.jsx)(r(d[20]).View,{style:R.titleLineBadge,children:(0,u.jsx)(r(d[25]).WorkspaceWaitingCount,{count:n,testID:`sidebar-workspace-waiting-count-${o}`})})",
@@ -3249,7 +3645,7 @@
       ],
       [
        "(de=(0,u.jsxs)(r(d[20]).View,{style:A.workspaceRowContent,children:[ae,le]}),t[55]=ae,t[56]=le,t[57]=de):de=t[57],de});function v(e){",
-       "(de=(0,u.jsxs)(r(d[20]).View,{dataSet:{paseoWorkspaceContent:\"true\",paseoWorkspaceKeys:le?\"true\":void 0},style:A.workspaceRowContent,children:[ae,le]}),t[55]=ae,t[56]=le,t[57]=de):de=t[57],(0,u.jsx)(r(990007).WorkspaceMenuOwner,{workspace:n,children:de})});function RefinedTrailingOverlay({workspace,visible,scrimBackdrop,workspaceKey,onArchiveButtonPress,showArchiveIndicator=false,indicatorLabel,children}){const{t:translate}=(0,r(d[34]).useTranslation)();const scrim=scrimBackdrop&&(showArchiveIndicator||visible&&children)?(0,u.jsx)(r(d[35]).TrailingActionScrim,{backdrop:scrimBackdrop,width:showArchiveIndicator?r(d[35]).SCRIM_WIDTH:onArchiveButtonPress?r(d[35]).SCRIM_WIDTH+r(d[36]).ARCHIVE_BUTTON_FOOTPRINT:r(d[35]).SCRIM_WIDTH,overhang:r(d[32]).TRAILING_TEXT_OVERHANG,testID:\"sidebar-workspace-trailing-scrim\"}):null;const archive=!showArchiveIndicator&&onArchiveButtonPress?(0,u.jsx)(r(d[36]).SidebarWorkspaceArchiveButton,{workspaceKey,onArchive:onArchiveButtonPress}):null;const menu=showArchiveIndicator?(0,u.jsx)(r(d[20]).View,{style:A.archivingSpinnerSlot,children:(0,u.jsx)(b,{size:14,uniProps:w,accessibilityLabel:indicatorLabel??translate(\"sidebar.workspace.actions.archiving\")})}):children;return(0,u.jsxs)(u.Fragment,{children:[scrim,(0,u.jsx)(r(990007).WorkspaceActionTrack,{workspace,visible,pending:showArchiveIndicator,style:T.trailingActionOverlay,archive,menu})]})}function v(e){"
+       "(de=(0,u.jsxs)(r(d[20]).View,{dataSet:{paseoWorkspaceContent:\"true\",paseoWorkspaceKeys:le?\"true\":void 0},style:A.workspaceRowContent,children:[ae,le]}),t[55]=ae,t[56]=le,t[57]=de):de=t[57],de});function RefinedTrailingOverlay({workspace,visible,scrimBackdrop,workspaceKey,onArchiveButtonPress,showArchiveIndicator=false,indicatorLabel,children}){const{t:translate}=(0,r(d[34]).useTranslation)();const scrim=scrimBackdrop&&(showArchiveIndicator||visible&&children)?(0,u.jsx)(r(d[35]).TrailingActionScrim,{backdrop:scrimBackdrop,width:showArchiveIndicator?r(d[35]).SCRIM_WIDTH:onArchiveButtonPress?r(d[35]).SCRIM_WIDTH+r(d[36]).ARCHIVE_BUTTON_FOOTPRINT:r(d[35]).SCRIM_WIDTH,overhang:r(d[32]).TRAILING_TEXT_OVERHANG,testID:\"sidebar-workspace-trailing-scrim\"}):null;const archive=!showArchiveIndicator&&onArchiveButtonPress?(0,u.jsx)(r(d[36]).SidebarWorkspaceArchiveButton,{workspaceKey,onArchive:onArchiveButtonPress}):null;const menu=showArchiveIndicator?(0,u.jsx)(r(d[20]).View,{style:A.archivingSpinnerSlot,children:(0,u.jsx)(b,{size:14,uniProps:w,accessibilityLabel:indicatorLabel??translate(\"sidebar.workspace.actions.archiving\")})}):children;return(0,u.jsxs)(u.Fragment,{children:[scrim,(0,u.jsx)(r(990007).WorkspaceActionTrack,{workspace,visible,pending:showArchiveIndicator,style:T.trailingActionOverlay,archive,menu})]})}function v(e){"
       ],
       [
        "(0,u.jsx)(r(d[20]).View,{style:A.titleLineBadge,children:(0,u.jsx)(r(d[25]).WorkspaceWaitingCount,{count:o,testID:`sidebar-workspace-waiting-count-${n}`})})",
@@ -3292,27 +3688,43 @@
    "edits": [
     [
      "aceMenu=function(e){const n=(0,r",
-     "aceMenu=function SidebarWorkspaceMenu(props){const onImportSession=r(990007).useWorkspaceImportAction(props.open),onReview=r(990007).useWorkspaceReviewAction(props),card=r(990007).useMenuCard(props.open,props.onOpenChange,\"sidebar-workspace-kebab-\"+props.workspaceKey);return(0,k.jsx)(_e.__NativeSidebarWorkspaceMenu,{...props,onOpenChange:card,onImportSession,onReview})},_e.__NativeSidebarWorkspaceMenu=function(e){const n=(0,r"
+     "aceMenu=function SidebarWorkspaceMenu(props){const more=r(990007).useWorkspaceMenu(props.open),card=r(990007).useMenuCard(props.open,props.onOpenChange,\"sidebar-workspace-kebab-\"+props.workspaceKey);return(0,k.jsx)(_e.__NativeSidebarWorkspaceMenu,{...props,onOpenChange:card,more})},_e.__NativeSidebarWorkspaceMenu=function(e){const n=(0,r"
     ],
     [
      "14]).c)(39),{works",
-     "14]).c)(41),{works"
+     "14]).c)(40),{works"
+    ],
+    [
+     "T=(0,r(d[21]).useWorkspaceLabelMenuPages)(D)",
+     "T=r(990007).useMenuPages((0,r(d[21]).useWorkspaceLabelMenuPages)(D),e.more)"
     ],
     [
      "[28]!==c?(O=(0,k",
-     "[28]!==c||n[39]!==e.onImportSession||n[40]!==e.onReview?(O=(0,k"
+     "[28]!==c||n[39]!==e.more?(O=(0,k"
     ],
     [
      "opdown\",workspac",
-     "opdown\",onImportSession:e.onImportSession,onReview:e.onReview,workspac"
+     "opdown\",more:e.more,workspac"
     ],
     [
      "28]=c,n[29]=O):O",
-     "28]=c,n[39]=e.onImportSession,n[40]=e.onReview,n[29]=O):O"
+     "28]=c,n[39]=e.more,n[29]=O):O"
     ],
     [
      "align:\"end\",width:260",
      "align:\"end\",width:240"
+    ],
+    [
+     "eContextMenu=function(e){const n=(0,r(d[14]).c)(67)",
+     "eContextMenu=function SidebarWorkspaceContextMenu(props){return(0,k.jsx)(r(990007).WorkspaceMenus,{...props,Menu:_e.__NativeSidebarWorkspaceContextMenu})},_e.__NativeSidebarWorkspaceContextMenu=function({more,...e}){const n=(0,r(d[14]).c)(68)"
+    ],
+    [
+     "n[60]!==T?(E=B&&$?(0,k.jsx)(q,{workspace:D,",
+     "n[60]!==T||n[67]!==more?(E=B&&$?(0,k.jsx)(q,{more,workspace:D,"
+    ],
+    [
+     "n[60]=T,n[61]=E)",
+     "n[60]=T,n[67]=more,n[61]=E)"
     ],
     [
      "v={touch:32,pointer:18}",
@@ -3324,11 +3736,15 @@
     ],
     [
      "ildren:[N,F,E,q,V",
-     "ildren:[e.onReview?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-review-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).GitCompareArrows,size:16}),onSelect:e.onReview,children:C(\"message.attachments.review\")}):null,N,e.onImportSession?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-import-session-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).Import,size:16}),onSelect:e.onImportSession,children:C(\"importSession.title\")}):null,F,E,q,V"
+     "ildren:[e.more?.onReview?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-review-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).GitCompareArrows,size:16}),onSelect:e.more?.onReview,children:C(\"message.attachments.review\")}):null,N,e.more?.onImportSession?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-import-session-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).Import,size:16}),onSelect:e.more?.onImportSession,children:C(\"importSession.title\")}):null,e.more?.archived,F,E,q,V"
     ],
     [
      "58]=X,n[59]=Y,n[60]=Z,n[61]=N,n[62]=F,n[63]=E,n[64]=q,n[65]=V,n[66]=G,n[67]=J,n[",
      ""
+    ],
+    [
+     "p=(0,r(d[21]).useWorkspaceLabelMenuPages)(u)",
+     "p=r(990007).useMenuPages((0,r(d[21]).useWorkspaceLabelMenuPages)(u),e.more)"
     ],
     [
      "align:\"start\",width:260",
@@ -3354,31 +3770,55 @@
      "edits": [
       [
        "aceMenu=function(e){const n=(0,r",
-       "aceMenu=function SidebarWorkspaceMenu(props){const onImportSession=r(990007).useWorkspaceImportAction(props.open),onReview=r(990007).useWorkspaceReviewAction(props),card=r(990007).useMenuCard(props.open,props.onOpenChange,\"sidebar-workspace-kebab-\"+props.workspaceKey);return(0,k.jsx)(_e.__NativeSidebarWorkspaceMenu,{...props,onOpenChange:card,onImportSession,onReview})},_e.__NativeSidebarWorkspaceMenu=function(e){const n=(0,r"
+       "aceMenu=function SidebarWorkspaceMenu(props){const more=r(990007).useWorkspaceMenu(props.open),card=r(990007).useMenuCard(props.open,props.onOpenChange,\"sidebar-workspace-kebab-\"+props.workspaceKey);return(0,k.jsx)(_e.__NativeSidebarWorkspaceMenu,{...props,onOpenChange:card,more})},_e.__NativeSidebarWorkspaceMenu=function(e){const n=(0,r"
       ],
       [
        "14]).c)(39),{works",
-       "14]).c)(41),{works"
+       "14]).c)(40),{works"
+      ],
+      [
+       "T=(0,r(d[21]).useWorkspaceLabelMenuPages)(D)",
+       "T=r(990007).useMenuPages((0,r(d[21]).useWorkspaceLabelMenuPages)(D),e.more)"
       ],
       [
        "[28]!==c?(z=(0,k",
-       "[28]!==c||n[39]!==e.onImportSession||n[40]!==e.onReview?(z=(0,k"
+       "[28]!==c||n[39]!==e.more?(z=(0,k"
       ],
       [
        "opdown\",workspac",
-       "opdown\",onImportSession:e.onImportSession,onReview:e.onReview,workspac"
+       "opdown\",more:e.more,workspac"
       ],
       [
        "28]=c,n[29]=z):z",
-       "28]=c,n[39]=e.onImportSession,n[40]=e.onReview,n[29]=z):z"
+       "28]=c,n[39]=e.more,n[29]=z):z"
       ],
       [
        "align:\"end\",width:260",
        "align:\"end\",width:240"
       ],
       [
+       "eContextMenu=function(e){const n=(0,r(d[14]).c)(74)",
+       "eContextMenu=function SidebarWorkspaceContextMenu(props){return(0,k.jsx)(r(990007).WorkspaceMenus,{...props,Menu:_e.__NativeSidebarWorkspaceContextMenu})},_e.__NativeSidebarWorkspaceContextMenu=function({more,...e}){const n=(0,r(d[14]).c)(75)"
+      ],
+      [
+       "F=(0,r(d[21]).useWorkspaceLabelMenuPages)($)",
+       "F=r(990007).useMenuPages((0,r(d[21]).useWorkspaceLabelMenuPages)($),more)"
+      ],
+      [
+       "||n[67]!==T?(V=",
+       "||n[67]!==T||n[74]!==more?(V="
+      ],
+      [
        "align:\"start\",width:260",
        "align:\"start\",width:240"
+      ],
+      [
+       "surface:\"context\",workspac",
+       "surface:\"context\",more,workspac"
+      ],
+      [
+       "n[67]=T,n[68]=V)",
+       "n[67]=T,n[74]=more,n[68]=V)"
       ],
       [
        "v={touch:32,pointer:18}",
@@ -3390,7 +3830,7 @@
       ],
       [
        "ildren:[F,N,E,q,G",
-       "ildren:[e.onReview?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-review-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).GitCompareArrows,size:16}),onSelect:e.onReview,children:C(\"message.attachments.review\")}):null,F,e.onImportSession?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-import-session-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).Import,size:16}),onSelect:e.onImportSession,children:C(\"importSession.title\")}):null,N,E,q,G"
+       "ildren:[e.more?.onReview?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-review-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).GitCompareArrows,size:16}),onSelect:e.more?.onReview,children:C(\"message.attachments.review\")}):null,F,e.more?.onImportSession?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-import-session-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).Import,size:16}),onSelect:e.more?.onImportSession,children:C(\"importSession.title\")}):null,e.more?.archived,N,E,q,G"
       ],
       [
        "58]=X,n[59]=Y,n[60]=Z,n[61]=F,n[62]=N,n[63]=E,n[64]=q,n[65]=G,n[66]=V,n[67]=J,n[",
@@ -3420,31 +3860,55 @@
      "edits": [
       [
        "aceMenu=function(e){const n=(0,r",
-       "aceMenu=function SidebarWorkspaceMenu(props){const onImportSession=r(990007).useWorkspaceImportAction(props.open),onReview=r(990007).useWorkspaceReviewAction(props),card=r(990007).useMenuCard(props.open,props.onOpenChange,\"sidebar-workspace-kebab-\"+props.workspaceKey);return(0,k.jsx)(_e.__NativeSidebarWorkspaceMenu,{...props,onOpenChange:card,onImportSession,onReview})},_e.__NativeSidebarWorkspaceMenu=function(e){const n=(0,r"
+       "aceMenu=function SidebarWorkspaceMenu(props){const more=r(990007).useWorkspaceMenu(props.open),card=r(990007).useMenuCard(props.open,props.onOpenChange,\"sidebar-workspace-kebab-\"+props.workspaceKey);return(0,k.jsx)(_e.__NativeSidebarWorkspaceMenu,{...props,onOpenChange:card,more})},_e.__NativeSidebarWorkspaceMenu=function(e){const n=(0,r"
       ],
       [
        "14]).c)(39),{works",
-       "14]).c)(41),{works"
+       "14]).c)(40),{works"
+      ],
+      [
+       "T=(0,r(d[21]).useWorkspaceLabelMenuPages)(D)",
+       "T=r(990007).useMenuPages((0,r(d[21]).useWorkspaceLabelMenuPages)(D),e.more)"
       ],
       [
        "[28]!==c?(B=(0,k",
-       "[28]!==c||n[39]!==e.onImportSession||n[40]!==e.onReview?(B=(0,k"
+       "[28]!==c||n[39]!==e.more?(B=(0,k"
       ],
       [
        "opdown\",workspac",
-       "opdown\",onImportSession:e.onImportSession,onReview:e.onReview,workspac"
+       "opdown\",more:e.more,workspac"
       ],
       [
        "28]=c,n[29]=B):B",
-       "28]=c,n[39]=e.onImportSession,n[40]=e.onReview,n[29]=B):B"
+       "28]=c,n[39]=e.more,n[29]=B):B"
       ],
       [
        "align:\"end\",width:260",
        "align:\"end\",width:240"
       ],
       [
+       "eContextMenu=function(e){const n=(0,r(d[14]).c)(74)",
+       "eContextMenu=function SidebarWorkspaceContextMenu(props){return(0,k.jsx)(r(990007).WorkspaceMenus,{...props,Menu:_e.__NativeSidebarWorkspaceContextMenu})},_e.__NativeSidebarWorkspaceContextMenu=function({more,...e}){const n=(0,r(d[14]).c)(75)"
+      ],
+      [
+       "F=(0,r(d[21]).useWorkspaceLabelMenuPages)(z)",
+       "F=r(990007).useMenuPages((0,r(d[21]).useWorkspaceLabelMenuPages)(z),more)"
+      ],
+      [
+       "||n[67]!==T?(V=",
+       "||n[67]!==T||n[74]!==more?(V="
+      ],
+      [
        "align:\"start\",width:260",
        "align:\"start\",width:240"
+      ],
+      [
+       "surface:\"context\",workspac",
+       "surface:\"context\",more,workspac"
+      ],
+      [
+       "n[67]=T,n[68]=V)",
+       "n[67]=T,n[74]=more,n[68]=V)"
       ],
       [
        "v={touch:32,pointer:18}",
@@ -3456,7 +3920,7 @@
       ],
       [
        "ildren:[F,N,E,q,G",
-       "ildren:[e.onReview?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-review-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).GitCompareArrows,size:16}),onSelect:e.onReview,children:C(\"message.attachments.review\")}):null,F,e.onImportSession?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-import-session-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).Import,size:16}),onSelect:e.onImportSession,children:C(\"importSession.title\")}):null,N,E,q,G"
+       "ildren:[e.more?.onReview?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-review-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).GitCompareArrows,size:16}),onSelect:e.more?.onReview,children:C(\"message.attachments.review\")}):null,F,e.more?.onImportSession?(0,k.jsx)(H,{surface:s,testID:`sidebar-workspace-menu-import-session-${t}`,leading:(0,k.jsx)(r(990007).MenuActionIcon,{icon:r(990008).Import,size:16}),onSelect:e.more?.onImportSession,children:C(\"importSession.title\")}):null,e.more?.archived,N,E,q,G"
       ],
       [
        "58]=X,n[59]=Y,n[60]=Z,n[61]=F,n[62]=N,n[63]=E,n[64]=q,n[65]=G,n[66]=V,n[67]=J,n[",
@@ -3596,6 +4060,56 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3",
+     "guard": [
+      "SidebarSectionHeader",
+      "SidebarSectionAction",
+      "SidebarSectionLabel",
+      "SidebarSectionRule",
+      "SidebarSectionBody"
+     ],
+     "hash": "cfa02d78fc9d1920",
+     "edits": [
+      [
+       "style:oe,accessibilityRole:\"button\",accessibilityLabel:h,accessibilityState:V,\"aria-expanded\":ie,onPress:S",
+       "style:oe,accessibilityRole:S?\"button\":\"heading\",tabIndex:S?void 0:-1,accessibilityLabel:h,accessibilityState:S?V:void 0,\"aria-expanded\":S?ie:void 0,onPress:S"
+      ],
+      [
+       "const c=r(d[15]).StyleSheet.create(t=>{const o=(0,r(d[9]).sidebarMetrics)(t.fontSize.base),n={height:o.sectionHeight,",
+       "const c=r(d[15]).StyleSheet.create(layoutTheme=>r(990002).applyDesktopLayout((t=>{const o=(0,r(d[9]).sidebarMetrics)(t.fontSize.base),n={height:o.sectionHeight,"
+      ],
+      [
+       "actionsBesideChevron:{marginRight:r(d[9]).SIDEBAR_TRAILING_CONTROL_GAP-t.spacing[2],uni__dependencies:[0]}}});const u=",
+       "actionsBesideChevron:{marginRight:r(d[9]).SIDEBAR_TRAILING_CONTROL_GAP-t.spacing[2],uni__dependencies:[0]}}})(layoutTheme),layoutTheme,5068));const u="
+      ]
+     ]
+    },
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "guard": [
+      "SidebarSectionHeader",
+      "SidebarSectionAction",
+      "SidebarSectionLabel",
+      "SidebarSectionRule",
+      "SidebarSectionBody"
+     ],
+     "hash": "bae620df2b1788eb",
+     "edits": [
+      [
+       "style:oe,accessibilityRole:\"button\",accessibilityLabel:h,accessibilityState:$,\"aria-expanded\":ie,onPress:S",
+       "style:oe,accessibilityRole:S?\"button\":\"heading\",tabIndex:S?void 0:-1,accessibilityLabel:h,accessibilityState:S?$:void 0,\"aria-expanded\":S?ie:void 0,onPress:S"
+      ],
+      [
+       "const c=r(d[15]).StyleSheet.create(t=>{const o=(0,r(d[9]).sidebarMetrics)(t.fontSize.base),n={height:o.sectionHeight,",
+       "const c=r(d[15]).StyleSheet.create(layoutTheme=>r(990002).applyDesktopLayout((t=>{const o=(0,r(d[9]).sidebarMetrics)(t.fontSize.base),n={height:o.sectionHeight,"
+      ],
+      [
+       "actionsBesideChevron:{marginRight:r(d[9]).SIDEBAR_TRAILING_CONTROL_GAP-t.spacing[2],uni__dependencies:[0]}}});const u=",
+       "actionsBesideChevron:{marginRight:r(d[9]).SIDEBAR_TRAILING_CONTROL_GAP-t.spacing[2],uni__dependencies:[0]}}})(layoutTheme),layoutTheme,5068));const u="
+      ]
+     ]
+    },
     {
      "paseo": "0.21.3",
      "hash": "de6cf2d6daa7e022",
@@ -4097,6 +4611,36 @@
    ],
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "44e56600ac986ccc",
+     "edits": [
+      [
+       "[11]).c)(5);let o;s",
+       "[11]).c)(6),helper=r(990007),provider=helper.useDraftLogoProvider(n.serverId,e.draftId,helper.modelIconProvider(e.setup?.model,e.setup?.provider)),Logo=r(2150).useProviderIcon(provider??\"\",n.serverId),draftIcon=provider?Logo:t.default;let o;s"
+      ],
+      [
+       "s[3]!==a?(l=(0,r",
+       "s[3]!==a||s[5]!==draftIcon?(l=(0,r"
+      ],
+      [
+       ".a,icon:t.default}),s[3]=a,s[4]=l):l=",
+       ".a,icon:draftIcon}),s[3]=a,s[5]=draftIcon,s[4]=l):l="
+      ],
+      [
+       "reservesTrack:G,",
+       "reservesTrack:G||!L,"
+      ],
+      [
+       "children:[Be,$e,qe]",
+       "children:[$e,r(990007).withInfo(Be,qe)]"
+      ],
+      [
+       "o?(0,a.jsx)(r(d[60]).PaneSubtitle,{text:o,testID:\"agent-pane-subtitle\"}):null",
+       "(0,a.jsx)(r(990007).InfoBar,{text:o})"
+      ]
+     ]
+    },
+    {
      "paseo": "0.21.4",
      "hash": "b03b909a2906e31a",
      "edits": [
@@ -4258,6 +4802,40 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "873a393ab7aa36e",
+     "edits": [
+      [
+       "{children:s,trackViewportRef:l}=e,",
+       "{children:own,trackViewportRef:l}=e,s=r(990007).useRowInfo(own),"
+      ],
+      [
+       "{targetKey:n,segments:b,panelTitle:S,testID:y,accessibilityLabel:f,children:x,pages:_}=e,[I,w]=(0,r(d[13]).useKeyedState)(n??\"\",!1),C=void 0!==n?I:void 0,k=void 0!==n?w:void 0;",
+       "{targetKey:n,segments:b,panelTitle:S,testID:y,accessibilityLabel:f,children:x,pages:_}=e,hoverMenu=r(990007).useTrackHoverMenu(y,n);"
+      ],
+      [
+       "t[3]!==b||t[4]!==v||t[5]!==y?(j=(0,o.jsx)(p,{segments:b,testID:y,accessibilityLabel:v}),t[3]=b,t[4]=v,t[5]=y,t[6]=j):j=t[6];",
+       "j=(0,o.jsx)(p,{segments:b,testID:y,accessibilityLabel:v,hover:hoverMenu.hover});"
+      ],
+      [
+       "t[12]!==C||t[13]!==k||t[14]!==j||t[15]!==D?(T=(0,o.jsxs)(r(d[14]).MenuRoot,{compactMode:\"sheet\",open:C,onOpenChange:k,children:[j,D]}),t[12]=C,t[13]=k,t[14]=j,t[15]=D,t[16]=T):T=t[16];return T}",
+       "T=(0,o.jsxs)(r(d[14]).MenuRoot,{compactMode:\"sheet\",open:hoverMenu.open,onOpenChange:hoverMenu.onOpenChange,children:[j,D]});return T}"
+      ],
+      [
+       "{segments:n,testID:s,accessibilityLabel:l}=e,{open:c}=",
+       "{segments:n,testID:s,accessibilityLabel:l,hover:hoverProps}=e,{open:c}="
+      ],
+      [
+       "children:[(0,o.jsx)(y,{bucket:e.bucket}),",
+       "children:[e.icon??(0,o.jsx)(y,{bucket:e.bucket}),"
+      ],
+      [
+       "t[15]!==l||t[16]!==h||t[17]!==S||t[18]!==k||t[19]!==s?(v=(0,o.jsx)(r(d[14]).MenuTrigger,{testID:s,accessibilityRole:\"button\",accessibilityLabel:l,accessibilityState:h,...S,style:f,children:k}),t[15]=l,t[16]=h,t[17]=S,t[18]=k,t[19]=s,t[20]=v):v=t[20],v}",
+       "v=(0,o.jsx)(r(d[14]).MenuTrigger,{testID:s,accessibilityRole:\"button\",accessibilityLabel:l,accessibilityState:h,...S,...hoverProps,style:f,children:k}),v}"
+      ]
+     ]
+    },
     {
      "paseo": "0.21.3",
      "hash": "c969295cf8a094f0",
@@ -4916,7 +5494,7 @@
     ],
     [
      "D?(0,p.jsx)(r(d[34]).SidebarGroupChevron,{collapsed:o.collapsed}):null",
-     "\"project\"===o.fold?.kind?(0,p.jsx)(r(990007).ProjectKebab,{visible:n||h,testID:`sidebar-project-kebab-${o.fold.viewKey}`,style:{width:28,height:28,borderRadius:14,alignItems:\"center\",justifyContent:\"center\"},visualStyle:{width:28,height:28,borderRadius:14,alignItems:\"center\",justifyContent:\"center\"},hoveredStyle:{backgroundColor:\"transparent\"}}):D?(0,p.jsx)(r(d[34]).SidebarGroupChevron,{collapsed:o.collapsed}):null"
+     "\"project\"===o.fold?.kind?(0,p.jsx)(r(990007).ProjectKebab,{testID:`sidebar-project-kebab-${o.fold.viewKey}`}):D?(0,p.jsx)(r(d[34]).SidebarGroupChevron,{collapsed:o.collapsed}):null"
     ],
     [
      "t[34]=D,t[35]=H",
@@ -4962,7 +5540,7 @@
       ],
       [
        "D?(0,p.jsx)(r(d[33]).SidebarGroupChevron,{collapsed:o.collapsed}):null",
-       "\"project\"===o.fold?.kind?(0,p.jsx)(r(990007).ProjectKebab,{visible:n||h,testID:`sidebar-project-kebab-${o.fold.viewKey}`,style:{width:28,height:28,borderRadius:14,alignItems:\"center\",justifyContent:\"center\"},visualStyle:{width:28,height:28,borderRadius:14,alignItems:\"center\",justifyContent:\"center\"},hoveredStyle:{backgroundColor:\"transparent\"}}):D?(0,p.jsx)(r(d[33]).SidebarGroupChevron,{collapsed:o.collapsed}):null"
+       "\"project\"===o.fold?.kind?(0,p.jsx)(r(990007).ProjectKebab,{testID:`sidebar-project-kebab-${o.fold.viewKey}`}):D?(0,p.jsx)(r(d[33]).SidebarGroupChevron,{collapsed:o.collapsed}):null"
       ],
       [
        "t[34]=D,t[35]=T",
@@ -5048,7 +5626,7 @@
       ],
       [
        "S?(0,p.jsx)(r(d[31]).SidebarGroupChevron,{collapsed:o.collapsed}):null",
-       "\"project\"===o.fold?.kind?(0,p.jsx)(r(990007).ProjectKebab,{visible:n||h,testID:`sidebar-project-kebab-${o.fold.viewKey}`,style:{width:28,height:28,borderRadius:14,alignItems:\"center\",justifyContent:\"center\"},visualStyle:{width:28,height:28,borderRadius:14,alignItems:\"center\",justifyContent:\"center\"},hoveredStyle:{backgroundColor:\"transparent\"}}):S?(0,p.jsx)(r(d[31]).SidebarGroupChevron,{collapsed:o.collapsed}):null"
+       "\"project\"===o.fold?.kind?(0,p.jsx)(r(990007).ProjectKebab,{testID:`sidebar-project-kebab-${o.fold.viewKey}`}):S?(0,p.jsx)(r(d[31]).SidebarGroupChevron,{collapsed:o.collapsed}):null"
       ],
       [
        "t[34]=S,t[35]=T",
@@ -5222,6 +5800,44 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "e2687fa40f8191e",
+     "edits": [
+      [
+       "AssistantSelectionCopySurface,{style:U.container,children:[",
+       "AssistantSelectionCopySurface,{style:U.container,children:[(0,u.jsx)(\"div\",{\"data-paseo-chat-edges\":\"\",style:{display:\"none\"}}),"
+      ],
+      [
+       "S=s?(0,u.jsx)(L,{size:\"small\",uniProps:v}):(0,u.jsxs)(r(d[10]).View,{style:$.optionContent,children:[",
+       "S=(0,u.jsxs)(r(d[10]).View,{style:$.optionContent,dataSet:s?{paseoPermBusy:\"\"}:void 0,children:[s?(0,u.jsx)(r(d[10]).View,{dataSet:{paseoPermRing:\"\"},children:(0,u.jsx)(L,{size:\"small\",uniProps:v})}):null,"
+      ],
+      [
+       "accessibilityRole:\"button\",testID:p,",
+       "accessibilityRole:\"button\",dataSet:l?{paseoPermMain:\"\"}:void 0,testID:p,"
+      ],
+      [
+       "const t=\"primary\"===e.variant,",
+       "const t=r(990007).mainAction(e,p),"
+      ],
+      [
+       "(ie=(0,u.jsxs)(r(d[10]).View,{style:$.container,children:[ne,se,oe,re,te]})",
+       "(ie=(0,u.jsxs)(r(d[10]).View,{style:$.container,dataSet:{paseoPermCard:\"\"},children:[ne,se,oe,re,te]})"
+      ],
+      [
+       "[66]).StyleSheet.create(e=>({container:{flex:1,b",
+       "[66]).StyleSheet.create(layoutTheme=>r(990002).applyDesktopLayout((e=>({container:{flex:1,S"
+      ],
+      [
+       ":[0]}})),$=r(d[66]).StyleSheet.create(e=>({container:{marginVe",
+       ":[0]}}))(layoutTheme),layoutTheme,5636)),$=r(d[66]).StyleSheet.create(layoutTheme=>r(990002).applyDesktopLayout((e=>({container:{marginVe"
+      ],
+      [
+       ":[0]}}));functio",
+       ":[0]}}))(layoutTheme),layoutTheme,5636));functio"
+      ]
+     ]
+    },
     {
      "paseo": "0.21.4",
      "hash": "d2880948220a9eb0",
@@ -5880,23 +6496,19 @@
     ],
     [
      "const T=D,H=v;if(!w||!",
-     "const T=D,switchEditor=(0,r(46).useCallback)(event=>{const paseoN=event?.nativeEvent??event;if(paseoN?.pointerType===\"touch\"||paseoN?.sourceCapabilities?.firesTouchEvents)return;event.preventDefault();event.stopPropagation();const editors=_.filter(target=>paseoEditors.some(one=>one.id===target.id));if(B.isPending||editors.length<2)return;const current=editors.findIndex(target=>target.id===j?.id);S(editors[(current+1)%editors.length]);},[_,paseoEditors,j,S,B.isPending]);const paseoMany=_.filter(target=>paseoEditors.some(one=>one.id===target.id)).length>1,paseoI18n=r(637).useTranslation().i18n;let paseoTip;r(990007).useReport(e.onPaseoShown,!!(w&&j&&_.length));r(990007).useForgeTarget(e.paseoWorkspace,w&&_.find(target=>target.id!==j?.id&&!paseoEditors.some(one=>one.id===target.id)),B.mutate);if(!w||!"
+     "const T=D,paseoList=_.filter(target=>paseoEditors.some(one=>one.id===target.id)),paseoMany=paseoList.length>1||paseoList.length>0&&!!j&&!paseoList.some(one=>one.id===j.id),paseoI18n=r(637).useTranslation().i18n;r(990007).useReport(e.onPaseoShown,!!(w&&j&&_.length));r(990007).useForgeTarget(e.paseoWorkspace,w&&_.find(target=>target.id!==j?.id&&!paseoEditors.some(one=>one.id===target.id)),B.mutate);if(!w||!"
     ],
     [
      "t[18]!==O||t[19]!==B.isPending||t[20]!==T||t[21]!==F||t[22]!==M",
      "!0"
     ],
     [
-     "ress:O,disabled",
-     "ress:O,onContextMenu:switchEditor,disabled"
-    ],
-    [
      "accessibilityLabel:F,children:M",
-     "accessibilityLabel:paseoTip=paseoMany?r(990007).qrStr(paseoI18n,\"editorTip\",{label:F}):F,children:M"
+     "accessibilityLabel:paseoMany?r(990007).qrStr(paseoI18n,\"editorTip\",{label:F}):F,children:M"
     ],
     [
      "t[24]!==x||t[25]!==S||t[26]!==y||t[27]!==_?(A=_.length>1?(0,o.jsxs)(r(d[12]).DropdownMenu,{children:[(0,o.jsx)(r(d[12]).DropdownMenuTrigger,{testID:\"workspace-open-in-editor-caret\",style:H,accessibilityRole:\"button\",accessibilityLabel:y(\"workspace.git.openInEditor.chooseEditor\"),children:(0,o.jsx)(c,{size:16,uniProps:r(d[32]).extraMutedIconColorMapping})}),(0,o.jsx)(r(d[12]).DropdownMenuContent,{align:\"end\",minWidth:148,maxWidth:176,testID:\"workspace-open-in-editor-menu\",children:_.map(e=>(0,o.jsx)(h,{target:e,isPreferred:e.id===x,onSelect:S},e.id))})]}):null,t[24]=x,t[25]=S,t[26]=y,t[27]=_,t[28]=A):A=t[28];t[29]!==W||t[30]!==A?(L=(0,o.jsx)(r(d[29]).View,{style:E.row,children:(0,o.jsxs)(r(d[29]).View,{style:E.splitButton,children:[W,A]})}),t[29]=W,t[30]=A,t[31]=L):L=t[31];return L",
-     "return paseoMany?(0,o.jsx)(r(990007).ActionTip,{label:paseoTip,children:W}):W"
+     "return paseoMany?(0,o.jsx)(r(990007).EditorList,{workspace:e.paseoWorkspace,editors:paseoList,current:j,busy:B.isPending,onPick:S,onOpen:B.mutate,children:W}):W"
     ],
     [
      "oe={t:c,isAvailable:ne",
@@ -5914,23 +6526,19 @@
      "edits": [
       [
        "t de=ce;if(!z||!",
-       "t de=ce;const switchEditor=(0,r(46).useCallback)(event=>{const paseoN=event?.nativeEvent??event;if(paseoN?.pointerType===\"touch\"||paseoN?.sourceCapabilities?.firesTouchEvents)return;event.preventDefault();event.stopPropagation();const editors=Q.filter(target=>H.some(one=>one.id===target.id));if(ee.isPending||editors.length<2)return;const current=editors.findIndex(target=>target.id===Y?.id);ie(editors[(current+1)%editors.length]);},[Q,H,Y,ie,ee.isPending]);const paseoMany=Q.filter(target=>H.some(one=>one.id===target.id)).length>1,paseoI18n=r(637).useTranslation().i18n;let paseoTip;r(990007).useReport(e.onPaseoShown,!!(z&&Y&&Q.length));r(990007).useForgeTarget(e.paseoWorkspace,z&&Q.find(target=>target.id!==Y?.id&&!H.some(one=>one.id===target.id)),ee.mutate);if(!z||!"
+       "t de=ce;const paseoList=Q.filter(target=>H.some(one=>one.id===target.id)),paseoMany=paseoList.length>1||paseoList.length>0&&!!Y&&!paseoList.some(one=>one.id===Y.id),paseoI18n=r(637).useTranslation().i18n;r(990007).useReport(e.onPaseoShown,!!(z&&Y&&Q.length));r(990007).useForgeTarget(e.paseoWorkspace,z&&Q.find(target=>target.id!==Y?.id&&!H.some(one=>one.id===target.id)),ee.mutate);if(!z||!"
       ],
       [
        "t[59]!==de||t[60]!==ee.isPending||t[61]!==le||t[62]!==ue||t[63]!==pe",
        "!0"
       ],
       [
-       "ress:de,disabled",
-       "ress:de,onContextMenu:switchEditor,disabled"
-      ],
-      [
        "accessibilityLabel:ue,children:pe",
-       "accessibilityLabel:paseoTip=paseoMany?r(990007).qrStr(paseoI18n,\"editorTip\",{label:ue}):ue,children:pe"
+       "accessibilityLabel:paseoMany?r(990007).qrStr(paseoI18n,\"editorTip\",{label:ue}):ue,children:pe"
       ],
       [
        "t[65]!==J||t[66]!==ie||t[67]!==B||t[68]!==Q?(fe=Q.length>1?(0,o.jsxs)(r(d[12]).DropdownMenu,{children:[(0,o.jsx)(r(d[12]).DropdownMenuTrigger,{testID:\"workspace-open-in-editor-caret\",style:ae,accessibilityRole:\"button\",accessibilityLabel:B(\"workspace.git.openInEditor.chooseEditor\"),children:(0,o.jsx)(c,{size:16,uniProps:r(d[30]).extraMutedIconColorMapping})}),(0,o.jsx)(r(d[12]).DropdownMenuContent,{align:\"end\",minWidth:148,maxWidth:176,testID:\"workspace-open-in-editor-menu\",children:Q.map(e=>(0,o.jsx)(h,{target:e,isPreferred:e.id===J,onSelect:ie},e.id))})]}):null,t[65]=J,t[66]=ie,t[67]=B,t[68]=Q,t[69]=fe):fe=t[69];t[70]!==ge||t[71]!==fe?(he=(0,o.jsx)(r(d[27]).View,{style:w.row,children:(0,o.jsxs)(r(d[27]).View,{style:w.splitButton,children:[ge,fe]})}),t[70]=ge,t[71]=fe,t[72]=he):he=t[72];return he",
-       "return paseoMany?(0,o.jsx)(r(990007).ActionTip,{label:paseoTip,children:ge}):ge"
+       "return paseoMany?(0,o.jsx)(r(990007).EditorList,{workspace:e.paseoWorkspace,editors:paseoList,current:Y,busy:ee.isPending,onPick:ie,onOpen:ee.mutate,children:ge}):ge"
       ],
       [
        "_HEIGHT,paddingH",
@@ -6299,6 +6907,72 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "ded526e3353129b3",
+     "edits": [
+      [
+       ".c)(84),{tabs:n,",
+       ".c)(84),paseoKey=(0,r(9930).useWorkspaceRef)().key,{tabs:n,"
+      ],
+      [
+       "o[0]!==W||o[1]!==K||o[2]!==F?(re=",
+       "!0?(re="
+      ],
+      [
+       "actionsReservedWidth:Math.max(0,S+",
+       "actionsReservedWidth:Math.max(0,(c&&K&&!U&&!W?30:0)+S+"
+      ],
+      [
+       "minTabWidth:P",
+       "minTabWidth:U?64:P"
+      ],
+      [
+       "o[66]!==ce.requiresHorizontalScrollFallback||o[67]!==oe||",
+       "!0||o[67]!==oe||"
+      ],
+      [
+       "(0,w.jsx)(O,{renderNewTabMenu:T,",
+       "(0,w.jsx)(O,{paneId:c,paseoKey,renderNewTabMenu:T,"
+      ],
+      [
+       ",C=4,I=4,T=",
+       ",C=4,I=8,T="
+      ],
+      [
+       ",P=64,j=160,D=",
+       ",P=96,j=320,D="
+      ],
+      [
+       "if(!n&&!k&&!L)return null;",
+       "if(!n&&!k&&!L&&!e.paneId)return null;"
+      ],
+      [
+       "t[23]!==A||t[24]!==O||t[25]!==V?(N=",
+       "!0?(N="
+      ],
+      [
+       "children:[A,O,V]",
+       "children:[A,O,V,e.paneId?(0,w.jsx)(r(990004).ClosePaneButton,{workspaceKey:e.paseoKey,paneId:e.paneId}):null]"
+      ],
+      [
+       "e&&t&&P(t.contains(t.ownerDocument.elementFromPoint(e.x,e.y)))},[I.ref,j])",
+       "e&&t&&P(t.contains(t.ownerDocument.elementFromPoint(e.x,e.y)));const o=e=>{1===e.button&&e.preventDefault()};return t?.addEventListener(\"mousedown\",o),()=>t?.removeEventListener(\"mousedown\",o)},[I.ref,j])"
+      ],
+      [
+       "style:[te.tabTrailingOverlay,",
+       "dataSet:{paseoTabEnd:\"\"},style:[te.tabTrailingOverlay,"
+      ],
+      [
+       ".create(e=>({tabsContainer:",
+       ".create(layoutTheme=>r(990002).applyDesktopLayout((e=>({tabsContainer:"
+      ],
+      [
+       "newTabTooltipText:{color:e.colors.foreground,fontSize:e.fontSize.base,uni__dependencies:[0]}}))",
+       "newTabTooltipText:{color:e.colors.foreground,fontSize:e.fontSize.base,uni__dependencies:[0]}}))(layoutTheme),layoutTheme,5450))"
+      ]
+     ]
+    },
     {
      "paseo": "0.21.4",
      "sig": "WorkspaceTabMeasurementScope",
@@ -6737,6 +7411,18 @@
      "(0,t.jsx)(\"style\",{children:`::highlight(",
      "(0,t.jsx)(\"style\",{children:k.open&&`::highlight("
     ]
+   ],
+   "older": [
+    {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "fb7374c034299834",
+     "edits": [
+      [
+       "(0,t.jsx)(\"style\",{children:`::highlight(",
+       "(0,t.jsx)(\"style\",{children:E.open&&`::highlight("
+      ]
+     ]
+    }
    ]
   },
   "4365": {
@@ -6875,6 +7561,16 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3",
+     "hash": "2bb917172470b6d3",
+     "edits": [
+      [
+       "icon:s,size:l,faded:c}=e,",
+       "icon:s=r(990008).tileIcon(e.name),size:l,faded:c}=e,"
+      ]
+     ]
+    },
     {
      "paseo": "0.22.4",
      "hash": "ffecb82af0869766",
@@ -7528,6 +8224,16 @@
    ],
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "bd35fda7f0166c63",
+     "edits": [
+      [
+       "function ae(e){const o=(0,r(d[36]).useRetainedPanelActive)(),",
+       "function ae(e){r(990007).usePickerFade(e.refs.floating);const o=(0,r(d[36]).useRetainedPanelActive)(),"
+      ]
+     ]
+    },
+    {
      "paseo": "0.21.4",
      "hash": "69b9432d411c07e",
      "edits": [
@@ -7686,6 +8392,16 @@
    ],
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "12d05e726de4934e",
+     "edits": [
+      [
+       "borderRadius:n.borderRadius.lg",
+       "borderRadius:14"
+      ]
+     ]
+    },
+    {
      "paseo": "0.21.3",
      "hash": "8cf16702c1b9773e",
      "edits": [
@@ -7788,6 +8504,18 @@
      "warningCard:{marginTop:e.spacing[3],borderRadius:e.borderRadius.lg",
      "warningCard:{marginTop:e.spacing[3],borderRadius:14"
     ]
+   ],
+   "older": [
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "c276f0fe1d00a9c2",
+     "edits": [
+      [
+       "warningCard:{marginTop:e.spacing[3],borderRadius:e.borderRadius.lg",
+       "warningCard:{marginTop:e.spacing[3],borderRadius:14"
+      ]
+     ]
+    }
    ]
   },
   "9920": {
@@ -7846,6 +8574,20 @@
     ]
    ],
    "older": [
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "97d72a5ad6d67256",
+     "edits": [
+      [
+       "let le;o[0]!==A||",
+       "r(990007).useFlag(G||K?\"select-search\":\"select-menu\",X);let le;o[0]!==A||"
+      ],
+      [
+       "pointerEvents:\"none\",style:L,testID:C,",
+       "pointerEvents:\"none\",style:L,testID:C,dataSet:{paseoField:_?\"icon\":\"select\"},"
+      ]
+     ]
+    },
     {
      "paseo": "0.21.3",
      "hash": "e7d145f352bfbcdb",
@@ -8581,6 +9323,50 @@
     }
    ]
   },
+  "9964": {
+   "name": "update-callout",
+   "since": "useHostQueries",
+   "sig": "UpdateCalloutSource",
+   "guard": [
+    "UpdateCalloutSource"
+   ],
+   "needs": [],
+   "hash": "84398d2eb799bc5e",
+   "edits": [
+    [
+     ",{isDesktopApp:v,updateMode:f,",
+     ",paseoNews=r(990007).usePluginUpdate(u.show,()=>(0,n.jsx)(t.default,{size:p.iconSize.sm,color:p.colors.foregroundMuted}),p.colors.foregroundMuted),{isDesktopApp:v,updateMode:f,"
+    ]
+   ]
+  },
+  "9965": {
+   "name": "nav-row",
+   "since": "NavRow",
+   "sig": "NavRow",
+   "guard": [
+    "NavRow"
+   ],
+   "needs": [],
+   "hash": "d870443778bb292f",
+   "edits": [
+    [
+     "borderRadius:n.borderRadius.lg,userSelect:\"none\"",
+     "borderRadius:15,userSelect:\"none\""
+    ]
+   ],
+   "older": [
+    {
+     "paseo": "0.23.3",
+     "hash": "5e490e071863f78b",
+     "edits": [
+      [
+       "borderRadius:n.borderRadius.lg,userSelect:\"none\"",
+       "borderRadius:15,userSelect:\"none\""
+      ]
+     ]
+    }
+   ]
+  },
   "990203": {
    "name": "sidebar-drag-preview",
    "since": "SidebarDragSequence,useSidebarDragPressGuard",
@@ -8803,6 +9589,10 @@
    "hash": "1604ece69aa7991a",
    "older": [
     {
+     "paseo": "0.23.3-nightly.20261231.1",
+     "hash": "ac8c04654ff1f6d1"
+    },
+    {
      "paseo": "0.23.0",
      "hash": "629c7e84d90232f4"
     },
@@ -8935,6 +9725,14 @@
    "hash": "cf5590d4596088",
    "older": [
     {
+     "paseo": "0.23.3",
+     "hash": "da1ffb8e4b0fac2a"
+    },
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "65b3e679520fb805"
+    },
+    {
      "paseo": "0.21.4",
      "hash": "dbc804bbdb0a2353"
     },
@@ -8952,6 +9750,14 @@
    "sig": "extraMutedIconColorMapping,mutedIconColorMapping,IconButtonChromeProvider",
    "hash": "ab6be65094d99430",
    "older": [
+    {
+     "paseo": "0.23.3",
+     "hash": "41f7101c2f843870"
+    },
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "e4d7396837b5934"
+    },
     {
      "paseo": "0.23.0",
      "hash": "9e9adf886c9aa454"
@@ -8988,6 +9794,10 @@
    "sig": "parseWorkspaceOpenIntent",
    "hash": "4c33e47da2f174f1",
    "older": [
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "2f213ded29d7f511"
+    },
     {
      "paseo": "0.21.4",
      "hash": "44b2cdf55fc167e5"
@@ -9157,6 +9967,10 @@
    "sig": "ContextMenuItem",
    "hash": "fbeaa9e0a0e75c4c",
    "older": [
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "a7a1112bec04c057"
+    },
     {
      "paseo": "0.21.4",
      "hash": "af4a03b1b100299"
@@ -9509,7 +10323,13 @@
   },
   "3853": {
    "sig": "deriveSubagentStatusBucket,buildSubagentRowPresentationData",
-   "hash": "38e9619275f12dce"
+   "hash": "38e9619275f12dce",
+   "older": [
+    {
+     "paseo": "0.23.3-nightly.20261230.1",
+     "hash": "4855a7c394ac9b97"
+    }
+   ]
   },
   "3864": {
    "sig": "src:{name:\"undo-2\",size:24,",
@@ -9684,6 +10504,34 @@
    "sig": "LoadingSpinner",
    "since": "BranchHeader",
    "hash": "f2294490b1f1b7c4"
+  },
+  "9960": {
+   "sig": "useHostQueries,hostQueryOptions",
+   "since": "useHostQueries",
+   "hash": "7c6984ea63a1cf42"
+  },
+  "9961": {
+   "sig": "useHostFeatureMap,hostSupportsFeature",
+   "since": "useHostQueries",
+   "hash": "bae5b57ec38aa7ae"
+  },
+  "9962": {
+   "sig": "pluginListQueryInput,pluginUpdatesQueryKey",
+   "since": "useHostQueries",
+   "hash": "1fa9b59a8796c2e6"
+  },
+  "9963": {
+   "sig": "createLinkOpener,openExternalUrl",
+   "since": "useHostQueries",
+   "hash": "cd8e616dc3af7559"
+  },
+  "9966": {
+   "sig": "src:.showAllArchivedAgents= && workspace-header-archived-agents",
+   "hash": "bc3fda572dcb5ab7"
+  },
+  "9967": {
+   "sig": "getParentAddressFromLabels,parentAddressLabels",
+   "hash": "fea486622e88e12a"
   },
   "990201": {
    "sig": "TabCountIcon,lucideIcon",

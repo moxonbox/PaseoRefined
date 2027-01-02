@@ -49,15 +49,12 @@ function FoldHandle({fold,side,testID,inline=false,pane=false,scope=side}){
   React.useEffect(()=>()=>controller.cancel(),[controller,scope]);
   const {theme}=r(d[4]).useUnistyles(),{i18n}=r(637).useTranslation();
   // The strip lies on the panel's side of its border, as Paseo's: the text beside it can be selected from its first letter. The right panel closed has no such side:
-  // a piece as high as the grip and as wide as a scrollbar stays at the window's edge; under it a press on a chat's scrollbar thumb is still the thumb's, up to the grip (the last 3px).
-  const edge=!inline&&side==="right"&&fold.closed,at=typeof gripTop==="number"?gripTop+"px":gripTop;
+  // a piece as high as the grip stays beside the scrollbars' 8px at the window's edge, the grip 4px clear of their thumb (its left side is 6px in, a chat's and any other's) (user, 2027-01-02).
+  // The left panel closed: the grip stands at the rail's line, over the page (user, 2027-01-02); there the strip has a piece as high as the grip, no more.
+  const edge=!inline&&side==="right"&&fold.closed,rail=!inline&&side==="left"&&fold.closed,at=typeof gripTop==="number"?gripTop+"px":gripTop,x=px=>isRtl()?`calc(100% - ${px}px)`:px+"px";
   // The header and its buttons run on above the right panel: no pointer there. A clip, not a top offset, so the box and the grip (measured from that box) never move.
-  const clipPath=edge?`inset(calc(${at} - 22px) 0px calc(100% - ${at} - 22px))`:"inset(52px -9px 0px)";
-  const onPointerDown=event=>{
-    const press=event.nativeEvent??event,thumb=edge&&press.button===0&&(isRtl()?press.offsetX>=3:press.offsetX<5)&&document.elementsFromPoint(press.clientX,press.clientY).find(node=>node.dataset?.testid==="workspace-overlay-scrollbar-grab");
-    if(!thumb)return controller.onPointerDown(event);
-    event.preventDefault();thumb.dispatchEvent(new PointerEvent("pointerdown",press));
-  };
+  const clipPath=rail?`polygon(${x(0)} 0px,${x(10)} 0px,${x(10)} calc(${at} - 22px),${x(18)} calc(${at} - 22px),${x(18)} calc(${at} + 22px),${x(10)} calc(${at} + 22px),${x(10)} 100%,${x(0)} 100%)`
+    :edge?`inset(calc(${at} - 22px) -4px calc(100% - ${at} - 22px))`:"inset(52px -9px 0px)";
   const onKeyDown=event=>{
     const key=event.nativeEvent?.key??event.key,wider=(side==="left")!==isRtl()?"ArrowRight":"ArrowLeft";
     if(fold.closed&&key===wider)controller.onDoubleClick(event);
@@ -65,15 +62,15 @@ function FoldHandle({fold,side,testID,inline=false,pane=false,scope=side}){
     else controller.onKeyDown(fold.narrowest&&key===(wider==="ArrowRight"?"ArrowLeft":"ArrowRight")?{key:"Home",preventDefault:()=>event.preventDefault(),stopPropagation:()=>event.stopPropagation()}:event);
   };
   const target=jsx(View,{testID,ref,role:"separator","aria-orientation":"vertical","aria-label":pane?r(990004).layoutText(i18n,"Workspace pane width"):r(990007).qrStr(i18n,side==="left"?"leftWidth":"rightWidth"),
-    ...controller.accessibilityProps(),onPointerDown,onClick:event=>{if((event.detail??event.nativeEvent?.detail)===2)controller.onDoubleClick(event);},onKeyDown,
+    ...controller.accessibilityProps(),onPointerDown:controller.onPointerDown,onClick:event=>{if((event.detail??event.nativeEvent?.detail)===2)controller.onDoubleClick(event);},onKeyDown,
     onPointerEnter:()=>setHovered(true),onPointerLeave:()=>setHovered(false),pointerEvents:"auto",
     onContextMenu:!inline&&fold.toggle?event=>{const touch=event?.nativeEvent??event;if(touch?.pointerType==="touch"||touch?.sourceCapabilities?.firesTouchEvents)return;event.preventDefault();event.stopPropagation?.();setHovered(false);controller.cancel();fold.toggle();}:undefined,
-    style:{position:"absolute",top:0,bottom:0,width:edge?8:10,flexShrink:0,zIndex:50,
-      ...inline?{start:-4.5}:{[side==="left"||edge?"end":"start"]:0},
-      ...inline||side==="left"?{}:{clipPath},
+    style:{position:"absolute",top:0,bottom:0,width:rail?18:10,flexShrink:0,zIndex:50,
+      ...inline?{start:-4.5}:{[side==="left"||edge?"end":"start"]:rail?-8:edge?8:0},
+      ...inline||side==="left"&&!rail?{}:{clipPath},
       cursor:"col-resize",touchAction:"none",userSelect:"none"},
     children:jsx(View,{pointerEvents:"none",testID:testID+"-grip",style:{position:"absolute",top:gripTop,marginTop:-18,
-      start:inline?3:edge?6:side==="left"?4:2,width:edge?2:4,height:36,borderRadius:2,backgroundColor:theme.colors.foreground,opacity:hovered||dragging?.8:.38}})
+      start:inline?3:rail?10:edge||side==="left"?4:2,width:4,height:36,borderRadius:2,backgroundColor:theme.colors.foreground,opacity:hovered||dragging?.8:.38}})
   });
   return inline?jsx(View,{style:{position:"relative",width:1,alignSelf:"stretch",flexShrink:0,zIndex:50},children:[jsx(View,{pointerEvents:"none",style:{position:"absolute",top:40,bottom:0,start:0,width:1,backgroundColor:theme.colors.border}}),target]}):target;
 }

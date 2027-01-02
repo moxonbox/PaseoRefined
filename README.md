@@ -3,12 +3,14 @@
 An unofficial plugin for the [Paseo](https://github.com/getpaseo/paseo) desktop app. It is not made, checked or supported by the Paseo project; its icon, a pale blue glass picture, has the shape of Paseo's logo only to show which app it is for.
 
 ![Paseo Refined](plugin/assets/cover.jpg)
+
 [Watch the video](https://youtu.be/kOMjqSI1UKM)
+
 ![Refined UI: the sidebar with open tabs, usage gauges and a quick reply card, beside the Schedules chart](plugin/assets/screenshot-en.png)
 
 It has two switches. Both are off until you turn them on, and each works without the other.
 
-- **Refined UI**: a redesigned interface. A sidebar with your open tabs, quick reply to chats that wait for you, sub-agent controls, usage gauges (what is left of each provider's limits; a right click on one refreshes them all), a Schedules page with a list and a chart, attachments as small squares, softer diff colors and the Pretendard font. On a Mac the window buttons move to the right.
+- **Refined UI**: a redesigned interface. A sidebar with your open tabs, quick reply to chats that wait for you, sub-agent controls, a list of your editors at the editor button, usage gauges (what is left of each provider's limits; a right click on one refreshes them all), a Schedules page with a list and a chart, attachments as small squares, softer diff colors and the Pretendard font. On a Mac the window buttons move to the right.
 - **Token saver**: new chats get fewer of Paseo's own tools. With current Claude Code and Codex it saves few tokens, see [What Token saver does](#what-token-saver-does).
 
 ## Before you install
@@ -16,30 +18,30 @@ It has two switches. Both are off until you turn them on, and each works without
 - **Mac: a preview.** Refined UI also changes three files inside `app.asar`, Paseo's main program, to move the window buttons. Any change inside the app breaks its signature seal until you turn Refined UI off. If macOS refuses the change, allow Paseo in System Settings > Privacy & Security > App Management. If several users share the Mac's Paseo, all of them see Refined UI, and only the one who installed Paseo can switch it. On 30 December 2026 an earlier build of 1.0.0 ran on a real Mac (macOS 27.3, Apple silicon, Paseo 0.23.0) in the Paseo in use, with all its pieces. In a separate copy of Paseo there, quitting and reopening worked, and turning Refined UI off put every byte back, with Apple's signature valid. A restart of the Mac with a still earlier build on worked too. Turning it off in the Paseo in use, and full screen, have not been tried on a real Mac yet.
 - **Windows**: used and tested. Paseo must be installed only for you: in an install for all users (Program Files) it may not change its own files.
 - **Linux**: tested in a simulation; on a real Linux only putting it on and taking it off, without a window. Paseo must be able to write in its own folder, so a deb or rpm install does not work as it is: use the `tar.gz` from Paseo's release page, unpacked in your home folder.
-- The plugin makes no connections of its own: no telemetry, no downloads, no LLM calls. Token saver's short rules go to the chat's AI provider, as part of the chat's instructions.
+- No telemetry and no LLM calls; the plugin sends no data about you or your projects. While Refined UI is on, it has Paseo look for a new version of this plugin each time a Paseo window loads, once a day while it stays open (every hour after a failed check) and when your plugins change (Paseo 0.23.0 and newer). Paseo asks the place you installed it from: its own plugin list or GitHub. Token saver's short rules go to the chat's AI provider, as part of the chat's instructions.
 
 [plugin/OVERVIEW.md](plugin/OVERVIEW.md) has the details for each system.
 
 ## Paseo versions
-Refined UI is tested on Paseo 0.21.3 to 0.21.6, 0.22.0 to 0.22.4 and 0.23.0. A later patch release of these series (0.23.1, for example) is accepted by itself when at least 85 % of the pieces of Refined UI fit; a piece that does not fit stays plain Paseo. On any newer version, and on nightly builds, you keep plain Paseo until this plugin is updated, and the plugin says so: once in a notification, once in the left panel, and in its settings. Token saver turns on in a version that was not tested only if Paseo's settings still look as it knows them; if not, its switch says so. On a version older than 0.21.3 Paseo refuses to install the plugin.
+Refined UI is tested on Paseo 0.21.3 to 0.21.6, 0.22.0 to 0.22.4 and 0.23.0 to 0.23.3. A later patch release of these series (0.23.4, for example) is accepted by itself when at least 85 % of the pieces of Refined UI fit; a piece that does not fit stays plain Paseo. On any newer version, and on nightly builds, you keep plain Paseo until this plugin is updated, and the plugin says so: once in a notification, once in the left panel, and in its settings. Token saver turns on in a version that was not tested only if Paseo's settings still look as it knows them; if not, its switch says so. On a version older than 0.21.3 Paseo refuses to install the plugin.
 
 ## Install
 Git must be installed on the computer that runs Paseo (without it Paseo says `spawn git ENOENT`; restart Paseo after you install Git).
 
 1. In Paseo, open Settings > Plugins and the tab **Installed**. If it says that plugins are off, press **Turn on** (Paseo 0.23: **Enable**).
-2. Press **⋯** > **Install from source**, enter `github:moxonbox/PaseoRefined:plugin` and press **Install**. When Paseo asks about this plugin, choose **Allow**. Paseo's warning there applies here too: plugin code runs with your user rights, and you trust later updates as well.
+2. On the tab **Browse**, search for **Paseo Refined** and install it. When Paseo asks about this plugin, choose **Allow**. Paseo's warning there applies here too: plugin code runs with your user rights, and you trust later updates as well.
 3. On the tab **Installed**, click **Paseo Refined** (in a terminal its name is `paseo-ui-enhanced`) and turn on **Refined UI**, **Token saver** or both.
 4. After Refined UI, press **Reload Paseo** on the same page. Chats keep running. On a Mac, quit Paseo with ⌘Q and open it again: the window buttons move then.
 
 Or do step 2 in a terminal:
 
 ```sh
-paseo plugin install github:moxonbox/PaseoRefined:plugin
+paseo plugin add moxonbox/paseo-refined
 ```
 
-To install one exact version, add `--ref <tag or commit>`. Windows, if `paseo` is not found: use `& "$env:LOCALAPPDATA\Programs\Paseo\resources\bin\paseo.cmd"` in PowerShell instead of `paseo`. Mac: `/Applications/Paseo.app/Contents/Resources/bin/paseo`. Linux: `resources/bin/paseo` in Paseo's folder.
+Paseo's list has the version that Paseo reviewed. To take the newest one straight from this repository, press **⋯** > **Install from source** on the tab **Installed** and enter `github:moxonbox/PaseoRefined:plugin`, or run `paseo plugin install github:moxonbox/PaseoRefined:plugin`; there `--ref <tag or commit>` picks one exact version. Windows, if `paseo` is not found: use `& "$env:LOCALAPPDATA\Programs\Paseo\resources\bin\paseo.cmd"` in PowerShell instead of `paseo`. Mac: `/Applications/Paseo.app/Contents/Resources/bin/paseo`. Linux: `resources/bin/paseo` in Paseo's folder.
 
-After a Paseo update the plugin puts Refined UI back by itself; a window that opened with plain Paseo then reloads once. On a Mac quit Paseo with ⌘Q and open it once more instead; a row in the left panel says so: "Refined UI is ready: quit and reopen Paseo". Token saver pauses while Paseo updates and turns itself on again afterwards. A new version of the plugin shows up on Paseo's Plugins page (Settings > Plugins) with an **Update** button; `paseo plugin update paseo-ui-enhanced` in a terminal shows it too and asks before it installs it. Both offer the newest version in this repository, even if you installed an exact one with `--ref`. From 0.23 on Paseo asks "Allow changed plugin code in this app?" after an update of the plugin, sometimes also after one of Paseo: choose **Allow**. Until then the plugin's settings page and messages are missing, and a Token saver that paused for the update stays paused. What is new: [CHANGELOG.md](CHANGELOG.md).
+After a Paseo update the plugin puts Refined UI back by itself; a window that opened with plain Paseo then reloads once. On a Mac quit Paseo with ⌘Q and open it once more instead; a row in the left panel says so: "Refined UI is ready: quit and reopen Paseo". Token saver pauses while Paseo updates and turns itself on again afterwards. A new version of the plugin shows up on Paseo's Plugins page (Settings > Plugins) with an **Update** button; `paseo plugin update paseo-ui-enhanced` in a terminal shows it too and asks before it installs it. On Paseo 0.23.0 and newer, Refined UI also shows a card in the left panel, "Update available"; its "View update" opens the Plugins page. Nothing installs by itself. Installed from Paseo's list, all of them offer the newest version that Paseo reviewed. Installed from this repository, they offer its newest version, even if you took an exact one with `--ref`. From 0.23 on Paseo can ask "Allow changed plugin code in this app?" after an update of the plugin, sometimes also after one of Paseo: choose **Allow**. Until then the plugin's settings page and messages are missing, and a Token saver that paused for the update stays paused. What is new: [CHANGELOG.md](CHANGELOG.md).
 
 ## Undo and remove
 1. Open a Paseo window. Turn off both switches in Settings > Plugins > Paseo Refined, then reload the window (on a Mac, quit and reopen Paseo). Paseo's own files and settings are back. (An empty `agentProfiles` list and two tool groups set to `true` can stay in Paseo's settings file; both are Paseo's defaults.)
@@ -52,7 +54,7 @@ After a Paseo update the plugin puts Refined UI back by itself; a window that op
 Removing or disabling the plugin undoes both switches too; reload the window afterwards. Turning them off first is still better: the settings page then says so if something could not be undone. On Paseo before 0.23, if no window or chat was opened since Paseo started, the changes of Token saver end only at Paseo's next start: restart it. The provider "Claude Lead (Token saver)" can stay in the list, without limits. To take it out too, or if more is still there, see the way by hand below. If the plugin is gone and Refined UI is still there, see [Removing the refined UI by hand](plugin/OVERVIEW.md#removing-the-refined-ui-by-hand). Reinstalling Paseo also brings its own files back; your chats and settings stay.
 
 ### Taking Token saver's changes out by hand
-Only if the plugin was removed and its changes are still there (agent profiles or a provider marked "(Token saver)", no Paseo tools in Claude and Codex chats). Installing the plugin again does not undo them.
+Only if the plugin was removed and its changes are still there (agent profiles or a provider marked "(Token saver)", no Paseo tools in Claude and Codex chats). Try this first, from version 1.0.0b on: install the plugin again, turn **Token saver** on and off again, then remove the plugin. What you changed yourself in the meantime stays. If something is still there:
 1. Quit Paseo and stop its server: `paseo daemon stop`. This ends running chats' current work.
 2. Make a copy of `config.json` in the folder `.paseo` of your user folder. The file can hold keys: do not send it to anybody.
 3. In `config.json` delete: under `daemon.agentProfiles` the entries whose name ends with "(Token saver)"; under `daemon.tools.groups` the lines `schedules`, `changeRequests` and `browser` that say `false`; under `agents.providers` the entry `token-saver-claude-lead`, and `paseoTools` inside `claude`, `codex` and `antigravity`, and inside each account added to one of them (its `extends` names the provider, and it has `instanceSettings`).

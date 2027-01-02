@@ -242,7 +242,7 @@ React Native for Web
 One edited module (default font stack in style preprocessing, patched via
 server/generated/assets.json into paseo-refined-ports.0000000000000000.js) is
 derived from React Native for Web 0.21.2, the version bundled in Paseo 0.21.3
-to 0.23.0 (https://github.com/necolas/react-native-web), under the MIT License:
+to 0.23.3 (https://github.com/necolas/react-native-web), under the MIT License:
 
 MIT License
 
@@ -300,7 +300,7 @@ SOFTWARE.
 Lucide
 ================================================================================
 Some icon drawings are copied from Lucide (https://github.com/lucide-icons/lucide),
-as in lucide-react-native 1.50.0, the version bundled in Paseo 0.21.3 to 0.23.0,
+as in lucide-react-native 1.50.0, the version bundled in Paseo 0.21.3 to 0.23.3,
 and distributed in server/generated/assets.json (990008.js, paseo-refined.css,
 patches.json) and installed app-dist assets: panels-top-left, ellipsis-vertical,
 calendar-clock, calendar-check (its form of Lucide 1.20.0), list, chart-gantt,
