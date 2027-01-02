@@ -2,13 +2,13 @@ Paseo Refined gives the Paseo desktop app a refined interface. A second switch, 
 
 What **Refined UI** changes:
 
-- **Sidebar**: your open tabs under each workspace, in one organized list. Both menus of a workspace (⋮ and right click) have Review, Import session and Archived agents.
+- **Sidebar**: your open tabs under each workspace, in one organized list. Both menus of a workspace (⋮ and right click) have Review, Import session and Archived agents. Folded to icons, its ☰ takes the status color of a count that another plugin shows in that menu.
 - **Live status**: each tab's model logo takes the color of the chat's status and shimmers while the chat works or its agent is reloaded.
 - **Quick reply**: a card for chats that wait for you. Allow, reject or answer without opening the chat.
 - **Subagents**: their list with status, and buttons to archive the finished ones or delete them.
 - **Usage and hosts**: gauges in the sidebar show what is left of each provider's limits and when it resets. A right click on one refreshes them all.
 - **Editor button**: rest the pointer on it to see your installed editors, if there are two or more (or one, while the button stands for GitHub). A click on one opens the project there and makes it the button's editor; a right click on the button takes the next one.
-- **Schedules**: a Gantt chart beside the list. Drag a box to move a schedule.
+- **Schedules**: a Gantt chart beside the list. Drag a box to move a schedule; a right click on one opens its ⋮ menu.
 - **Changes and commits**: a new look with softer diff colors and a commit log whose height you can change.
 - **Attachments**: small squares with a preview of the picture, or an icon with the file name on hover.
 - **Theme compatibility**: it follows the color and design themes of other plugins.

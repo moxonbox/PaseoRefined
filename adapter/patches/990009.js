@@ -454,17 +454,44 @@ const Edges=React.memo(function Edges({box,zone}){
   const w=edgesOf(box,zone);
   return["start","end"].filter(x=>w[x]).map(x=>jsx.jsx(View,{dataSet:{paseoGanttEdge:x},style:{position:"absolute",[x==="start"?"left":"right"]:-4,top:0,bottom:0,width:8}},x));
 });
+/** Opens a box's ⋮ menu beside the ⋮, or where a right click was (`at`): Paseo measures its button for that, so the ⋮ says once that it stands
+ *  there, as wide as the menu, whose far edge is put at the button's. The next press takes that back, or the focus: closed, the menu gives it to
+ *  its button (the chart then scrolls to where that is); unseen in a bar, so to the bar. */
+const openMenu=(kebab,at)=>{
+  if(!kebab)return;
+  kebab.focus=how=>{delete kebab.getBoundingClientRect;delete kebab.focus;(kebab.closest("[data-paseo-gantt-bar]")??kebab).focus(how);};
+  delete kebab.getBoundingClientRect;
+  if(at){
+    const x=document.documentElement.dir==="rtl"?at.x-220:at.x;
+    kebab.getBoundingClientRect=()=>new DOMRect(x,at.y,220,0);
+    addEventListener("pointerdown",()=>{delete kebab.getBoundingClientRect;},{once:true,capture:true});
+  }
+  kebab.click();
+};
+const kebabOf=box=>box?.querySelector('[data-testid^="schedule-kebab-"]');
 /** a box at its place, drawn again when it moves (a zoom of the days changes only its top and height); its content (the list's row,
  *  its ticks, its borders) only when its runs change. `bar` (B1): a plain bar, the box's face and border without text, its name as the
  *  tooltip and label; a click opens it like the row (the chart's click). `long` (B2): wider than two boxes: its row's label stays in view (CSS, sticky). */
 const GanttBox=React.memo(function GanttBox({box,top,height,bar,long,moving,zone,onEditSchedule}){
   const s=box.row.schedule,name=bar?r(d[13]).resolveScheduleTitle(s):"";
-  const tip=React.useCallback(el=>{if(!el)return;el.title=name;if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");},[name]); // a bar is a <button>: out of the Tab order until the roving stop
-  return jsx.jsxs(View,{ref:bar?tip:void 0,accessibilityRole:bar?"button":void 0,accessibilityLabel:bar?name:void 0,
+  // A right click (touch: no) opens the ⋮ menu. A bar has no ⋮: its row is drawn unseen for that, at the first one (also with the menu key).
+  const own=React.useRef(null),[asked,ask]=React.useState(null);
+  const onContextMenu=event=>{
+    const ne=event.nativeEvent??event,byKey=r(d[7]).isMenuKey(event);
+    if(/touch/.test(ne.pointerType)||ne.sourceCapabilities?.firesTouchEvents)return;
+    if(!own.current.contains(event.target))return; // from the open menu: React passes it on to us
+    event.preventDefault();event.stopPropagation();
+    if(moving||byKey&&ne.isTrusted)return; // the browser's own event for the menu key: the chart's keys have opened the menu by then
+    const kebab=kebabOf(own.current),b=own.current.getBoundingClientRect(),at=byKey?{x:b.left,y:b.bottom}:{x:ne.clientX,y:ne.clientY};
+    if(kebab)openMenu(kebab,at);else ask(at);
+  };
+  React.useEffect(()=>{if(asked)openMenu(kebabOf(own.current),asked);},[asked]);
+  const tip=React.useCallback(el=>{own.current=el;if(!el||!bar)return;el.title=name;if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");},[name,bar]); // a bar is a <button>: out of the Tab order until the roving stop
+  return jsx.jsxs(View,{ref:tip,onContextMenu,accessibilityRole:bar?"button":void 0,accessibilityLabel:bar?name:void 0,
     dataSet:{paseoGanttBox:box.past?"past":"planned",paseoGanttKey:boxKey(box),paseoGanttRun:box.run?"now":void 0,paseoGanttMoving:moving?"":void 0,paseoGanttLong:long&&!bar?"":void 0,
       paseoGanttBar:bar?box.run?"running":box.row.state==="paused"?"paused":box.row.state==="active"?"active":"ended":void 0},
     style:{position:"absolute",left:box.left,top,width:box.width,height},
-    children:[bar?null:jsx.jsx(BoxBody,{row:box.row,onEditSchedule},"body"),bar?null:jsx.jsx(Ticks,{box},"ticks"),jsx.jsx(Edges,{box,zone},"edges")]});
+    children:[!bar?jsx.jsx(BoxBody,{row:box.row,onEditSchedule},"body"):asked?jsx.jsx(View,{style:{position:"absolute",left:0,bottom:0,width:0,height:0,overflow:"hidden",visibility:"hidden"},children:jsx.jsx(BoxBody,{row:box.row,onEditSchedule})},"menu"):null,bar?null:jsx.jsx(Ticks,{box},"ticks"),jsx.jsx(Edges,{box,zone},"edges")]});
 });
 /** The corner: the current time step (or Fit); a click opens a menu of Fit, 1 h, 10 min and 1 min (Paseo's dropdown menu, the refined menu card). */
 function StepMenu({step,fitted,onPick}){
@@ -583,7 +610,7 @@ function chartInput(node,live,{zoomAt,setAim,openBox}){
   // The click that ends a drag opens nothing; only a pointer's click (a key's, detail 0, is never eaten).
   const click=event=>{
     if(quiet&&event.detail){quiet=false;event.preventDefault();event.stopPropagation();return;}
-    const bar=event.target.closest?.("[data-paseo-gantt-bar]");if(bar)openBox(bar); // a bar opens its schedule, as a row does
+    const bar=event.target.closest?.("[data-paseo-gantt-bar]");if(bar&&!kebabOf(bar)?.contains(event.target))openBox(bar); // a bar opens its schedule, as a row does; not by its unseen ⋮
   };
   const on=[["wheel",wheel,{passive:false}],["pointerdown",down],["pointermove",move],["pointerup",up],["pointercancel",lost],["lostpointercapture",lost],["click",click,true]];
   for(const [type,f,o] of on)node.addEventListener(type,f,o);
@@ -726,13 +753,13 @@ function Gantt({rows,onEditSchedule}){
     let back=null; // the row whose ⋮ the keyboard opened: it takes the focus back when the menu gives it to the ⋮
     // the chart is one Tab stop (roving tabindex: the focused box's row, else the first box in view; every other row and ⋮ -1).
     // Arrow keys go from box to box (left/right in time, up/down across lanes and days; it comes into view, clear of the timeline, the
-    // days and the edges), Enter or Space opens it, Shift+F10 or the menu key opens its ⋮ (bars have none).
+    // days and the edges), Enter or Space opens it, Shift+F10 or the menu key opens its ⋮ (a bar has it unseen: GanttBox).
     const keys=event=>{
       const hit=event.target.closest?.("[data-paseo-gantt-box]");
       if(!hit||event.altKey||event.ctrlKey||event.metaKey)return;
       const key=hit.getAttribute("data-paseo-gantt-key"),dir={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[event.key],stop=()=>{event.preventDefault();event.stopPropagation();};
       if(dir&&!event.shiftKey){stop();const next=nextBox(live.current.plan,key,dir);if(next)live.current.goTo(next);return;}
-      if(event.key==="ContextMenu"||event.key==="F10"&&event.shiftKey){const kebab=hit.querySelector('[data-testid^="schedule-kebab-"]');if(kebab){stop();back=focusTarget(hit);kebab.click();}return;}
+      if(event.key==="ContextMenu"||event.key==="F10"&&event.shiftKey){stop();back=focusTarget(hit);if(back===hit)hit.dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true}));else openMenu(kebabOf(hit));return;}
       if((event.key==="Enter"||event.key===" ")&&!event.shiftKey&&event.target===focusTarget(hit)){stop();if(!event.repeat)openBox(hit);}
     };
     const focused=event=>{

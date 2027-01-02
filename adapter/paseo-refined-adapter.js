@@ -189,6 +189,11 @@
       notice.appendChild(el);
     });
     document.body.appendChild(notice);
+    // The left panel's list ends above it (stylesheet); gone, it is 0 high.
+    if (typeof ResizeObserver === "function") new ResizeObserver(function (_, watch) {
+      if (!notice.isConnected) watch.disconnect();
+      document.documentElement.style.setProperty("--paseo-notice-room", notice.offsetHeight && notice.offsetHeight + 8 + "px");
+    }).observe(notice);
   }
   var lost = []; // pieces that turned plain while Paseo runs
   function pieceLost(name) {

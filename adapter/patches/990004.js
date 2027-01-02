@@ -85,6 +85,7 @@ function ButtonTip({label,keys,busy,children}) {
       keys?jsx.jsx(r(d[15]).Shortcut,{chord:keys}):null] }) }),
   ] });
 }
+e.ButtonTip = ButtonTip;
 function LayoutActions(props) {
   const actions = useLayoutActions(props);
   const { theme } = r(d[7]).useUnistyles(), { i18n } = r(d[5]).useTranslation();

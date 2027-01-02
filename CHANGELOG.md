@@ -2,6 +2,17 @@
 
 What changed for people who use the plugin, newest first. In Paseo, **Version** on the plugin's page (Settings > Plugins > Paseo Refined) is the commit of this repository that you have, not the number used here.
 
+## 1.0.1a (2027-01-02)
+
+- **Schedules chart**: a right click on any box opens its ⋮ menu, on thin bars too. The ⋮ of a long box stays in view while you scroll.
+- **Left panel**: its list fades into a soft blur at the top and bottom edge, like the lists of the right panel.
+- **Left panel folded to icons**: the ☰ icon takes the status color of a count or mark that another plugin shows in its menu. The count looks like the circle of a folded workspace.
+- **Hover texts** now say what a right click does: quick reply, refresh, or group by project or status.
+- **Fixed**: the notice about parts that a new Paseo changed no longer covers the last row of the left panel.
+- **Fixed**: with Windows' contrast themes you can see which workspace, chat and tab is selected.
+- **Fixed**: the blurred edges of the lists: with Windows at 125 % or 150 % no thin line of text shows under them any more, and a row that you move to with the keyboard stops clear of them.
+- **Fixed**: the Russian word for "weekly" in the usage box.
+
 ## 1.0.0b (2027-01-02)
 
 Tested with Paseo 0.23.1, 0.23.2 and 0.23.3 too.

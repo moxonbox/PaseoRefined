@@ -36,6 +36,11 @@ e.SidebarTools=function SidebarTools({fallback=false}={}){
     jsx(IconButton,{icon:navIcon("search"),label:label("search"),action:nav.builtinSidebarNavShortcutAction("search"),testID:"sidebar-search",nativeID:fallback?undefined:"sidebar-search",onPress:()=>openSearch(true)})
   ]});
 };
+// The filter button beside them is Paseo's, here with what a right click does (990007) in its hover text. Elsewhere Paseo's own one (`stock`).
+e.FilterTip=function FilterTip({stock,children}){
+  const {t,i18n}=r(637).useTranslation(),Tip=optional(()=>r(990004))?.ButtonTip;
+  return Tip&&React.useContext(PanelContext)?jsx(Tip,{label:t("sidebar.display.trigger")+"\n"+r(990007).qrStr(i18n,"rmbGroup"),children}):stock;
+};
 // The "Workspaces" heading with these buttons is drawn by the list, but stands in a row of its own above it: in view however far the list is scrolled, and over pinned rows.
 // With pins, a line keeps its old place in the list: without groups nothing else would part them from the other workspaces.
 let topRow=null;const topRowListeners=new Set(),setTopRow=node=>{topRow=node;for(const notify of topRowListeners)notify();};
@@ -80,6 +85,57 @@ const openPage=pathname=>/\/plugin\/([^/]+)\/(?:surface|sidebar)\/([^/?]+)/.exec
 const isOpen=(about,id,[plugin,page])=>plugin===about.plugin&&page===(typeof knownPages()[id]==="string"?pages[id]:about.item);
 // A box as Paseo's View is one: text in it is laid out as in a row of Paseo's.
 const plainBox=()=>{const box=document.createElement("div");box.style.cssText="display:flex;flex-direction:column";return box;};
+// Paseo gives a row no status. The color of the count or mark the plugin draws stands for it (at the row's end, or in an entry that draws itself): the first
+// that is no gray, its ground before its ink, as the one of our statuses with the nearest color. The theme's own text colors (tinted in some themes) do not count.
+// shortcut: a count in the row's own name or icon has no color here, ask the plugin API for a status if Paseo ever has one.
+let paper=null,texts="";const kinds=new Map();
+const paint=color=>{
+  paper??=Object.assign(document.createElement("canvas"),{width:1,height:1}).getContext("2d",{willReadFrequently:true});
+  if(!paper)return[0,0,0,0];
+  paper.clearRect(0,0,1,1);paper.fillStyle="#000";paper.fillStyle=color;paper.fillRect(0,0,1,1);
+  return[...paper.getImageData(0,0,1,1).data];
+};
+const readTexts=()=>{const look=getComputedStyle(document.documentElement),now=["","-muted","-extra-muted"].map(name=>look.getPropertyValue("--colors-foreground"+name).trim()).filter(Boolean).map(paint).join(" ");if(now!==texts||kinds.size>500){texts=now;kinds.clear();}};
+const kindOf=color=>{
+  if(!color||color==="none")return null;
+  if(!kinds.has(color)){
+    const own=paint(color),[red,green,blue,alpha]=own,top=Math.max(red,green,blue),spread=top-Math.min(red,green,blue);
+    const hue=(top===red?360+60*(green-blue)/spread:top===green?120+60*(blue-red)/spread:240+60*(red-green)/spread)%360;
+    kinds.set(color,alpha<97||spread<41||texts.split(" ").includes(String(own))?null:hue<15||hue>=320?"failed":hue<70?"needs_input":hue<175?"attention":"waiting");
+  }
+  return kinds.get(color);
+};
+function markOf(el,top=true){
+  const look=getComputedStyle(el);
+  if(!top&&(look.display==="none"||look.opacity==="0"))return null;
+  const words=[...el.childNodes].some(node=>node.nodeType===3&&node.data.trim());
+  for(const color of [look.backgroundColor,words&&look.color,look.stroke,look.fill]){const kind=kindOf(color);if(kind)return kind;}
+  for(const child of el.children){const kind=markOf(child,false);if(kind)return kind;}
+  return null;
+}
+// The number when one number is all that is there, "" for one dot (up to 16px); null: two numbers, a bar, words, an icon. The sizes as written (not as laid out): the same whether the box is shown or parked.
+const holdsText=el=>[...el.childNodes].some(node=>node.nodeType===3&&node.data.trim());
+const written=(el,side)=>String(el.computedStyleMap?.().get(side)??"");
+function countOf(box){
+  if(box.querySelector(OWN_DRAWING))return null;
+  const text=box.textContent.trim(),parts=[box,...box.querySelectorAll("*")];
+  if(text)return /^\d{1,4}\+?$/.test(text)&&parts.filter(holdsText).length===1?text:null;
+  const ends=parts.filter(el=>!el.children.length),size=written(ends[0],"width");
+  return ends.length===1&&size.endsWith("px")&&size===written(ends[0],"height")&&!parts.some(el=>parseFloat(written(el,"width"))>16)?"":null;
+}
+// Read together, a moment after the last change (a count may run), and kept on the box: a row is made anew with each new name. `label`: the plugin's own words for a screen reader.
+let reading=0;
+const readMarks=()=>{reading||=setTimeout(()=>{
+  reading=0;let changed=false;readTexts();
+  for(const entry of entries)for(const box of [entry.box,...[...entry.rows].map(row=>row.tail)]){
+    if(!box?.isConnected)continue;
+    const kind=markOf(box),count=kind&&countOf(box),label=box.querySelector("[aria-label]")?.getAttribute("aria-label"),was=box.paseoMark;
+    if(kind!==(was?.kind??null)||count!==(was?.count??null)||label!==was?.label){box.paseoMark={kind,count,label};changed=true;}
+  }
+  if(changed)showEntries();
+},200);};
+const watchMark=box=>{const observer=new MutationObserver(readMarks);observer.observe(box,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["style","class","stroke","fill","aria-label"]});readMarks();return observer;};
+const parkTail=tail=>{tail.style.display="none";parking?.append(tail);};
 e.PluginRow=function PluginRow({icon,label,onPress,isActive,trailing,testID}){
   const entry=React.useContext(PluginEntryContext),at=React.useRef(null),press=React.useRef(onPress),[tail]=React.useState(plainBox),tailed=trailing!=null,title=String(label); // whatever the plugin gave: it is drawn outside its error guard
   React.useLayoutEffect(()=>{press.current=onPress;});
@@ -87,13 +143,19 @@ e.PluginRow=function PluginRow({icon,label,onPress,isActive,trailing,testID}){
     const row={id:testID+"/"+title,at:at.current,icon,label:title,isActive,testID,tail:tailed?tail:null,press:()=>{clicked=row.id;try{press.current();}finally{clicked=null;}}};
     entry.rows.add(row);showEntries();return()=>{entry.rows.delete(row);showEntries();};
   },[entry,icon,title,isActive,testID,tailed]);
+  React.useLayoutEffect(()=>{if(!tailed)return;parkTail(tail);const observer=watchMark(tail);return()=>{observer.disconnect();tail.remove();};},[tail,tailed]);
   return jsx("span",{ref:at,hidden:true,children:tailed?r(100).createPortal(trailing,tail):null});
 };
 // A plugin's own piece of page (tail of a row, box of an entry) at the place it is shown; taken back from there when that goes.
 function Held({node,home}){
   const ref=React.useRef(null);
-  React.useLayoutEffect(()=>{if(home)node.style.position="static";ref.current?.append(node);return()=>{if(home)node.style.position="absolute";if(home&&parking)parking.append(node);else node.remove();};},[node]);
+  React.useLayoutEffect(()=>{if(home)node.style.position="static";else node.style.display="flex";ref.current?.append(node);return()=>{if(home)node.style.position="absolute";if(home&&parking)parking.append(node);else if(parking&&node.isConnected)parkTail(node);else node.remove();};},[node]);
   return jsx(UI.View,{ref,collapsable:false});
+}
+// The end of a plugin's row: a colored count looks like the circle of a folded workspace, a colored dot has its color; anything else is the plugin's own drawing.
+function Tail({node}){
+  const {theme}=r(d[4]).useUnistyles(),{kind,count,label}=node.paseoMark??{},look=r(990007);
+  return count==null?jsx(Held,{node}):count?jsx(look.BucketBadge,{bucket:kind,mark:count,label}):jsx(UI.View,{accessibilityLabel:label,style:{width:8,height:8,borderRadius:4,backgroundColor:look.statusInk(kind,theme)}});
 }
 const OWN_DRAWING='svg,img,canvas,video,iframe,input,button,[tabindex],[role]:not([role="separator"])';
 function PluginEntry({item,section,order,onBeforeNavigate}){
@@ -104,9 +166,9 @@ function PluginEntry({item,section,order,onBeforeNavigate}){
     // Where the entry's pop-up opens: a header entry's (to the side) from the menu button's upper edge, a footer entry's (upward) from its lower one, not over the buttons above it.
     box.style.cssText+=";position:absolute;"+(section==="footer"?"inset-inline-start:calc(100% + 8px);top:calc(100% + 8px)":"inset:0");
     const look=()=>{const drawn=!!box.textContent.trim()||!!box.querySelector(OWN_DRAWING);if(drawn!==entry.drawn){entry.drawn=drawn;showEntries();}};
-    const observer=new MutationObserver(look);observer.observe(box,{childList:true,subtree:true});
+    const observer=new MutationObserver(look),mark=watchMark(box);observer.observe(box,{childList:true,subtree:true});
     entries.add(entry);parking?.append(box);look();showEntries();
-    return()=>{observer.disconnect();entries.delete(entry);box.remove();showEntries();};
+    return()=>{observer.disconnect();mark.disconnect();entries.delete(entry);box.remove();showEntries();};
   },[entry]);
   return r(100).createPortal(jsx(PluginEntryContext.Provider,{value:entry,children:jsx(r(d[10]).PluginSidebarItem,{group:item.group,section,fallbackAnchorRef:popupAnchor,
     onBeforeNavigate:()=>{if(clicked)opens(clicked,entry.about);onBeforeNavigate?.();}})}),box);
@@ -127,8 +189,17 @@ function PluginMenuRows({shown}){
   const {theme}=r(d[4]).useUnistyles(),menu=r(1557),close=menu.useDropdownMenuClose();
   React.useEffect(()=>{closeMenu=close;return()=>{closeMenu=null;};},[close]);
   return shown.flatMap(({entry,rows,drawn})=>[...rows.map((row,i)=>jsx(menu.DropdownMenuItem,{testID:row.testID,leading:jsx(EntryIcon,{icon:row.icon,label:row.label,size:14,color:theme.colors.foregroundMuted}),
-    selected:row.isActive||undefined,trailing:row.tail?jsx(Held,{node:row.tail}):undefined,onSelect:row.press,children:row.label},entry.key+i)),drawn?jsx(Held,{node:entry.box,home:true},entry.key):null]);
+    selected:row.isActive||undefined,trailing:row.tail?jsx(Tail,{node:row.tail}):undefined,onSelect:row.press,children:row.label},entry.key+i)),drawn?jsx(Held,{node:entry.box,home:true},entry.key):null]);
 }
+const isPage=({entry,rows},row)=>opensPage(entry.about,row.id,rows.length===1,row.isActive);
+const menuRowsOf=shown=>shown.map(one=>({...one,rows:one.rows.filter(row=>!isPage(one,row))})).filter(one=>one.rows.length||one.drawn);
+// The rail's menu button has the color of the most urgent count or mark in its menu, as the circle of a folded workspace has.
+e.MenuIcon=function MenuIcon(props){
+  const {theme}=r(d[4]).useUnistyles(),shown=menuRowsOf(useEntries()).flatMap(({entry,rows,drawn})=>[...rows.map(row=>row.tail?.paseoMark?.kind),drawn&&entry.box.paseoMark?.kind]);
+  const kind=["needs_input","failed","waiting","attention"].find(kind=>shown.includes(kind));
+  React.useEffect(readMarks,[theme]);
+  return jsx(r(990008).Menu,kind?{...props,color:r(990007).statusInk(kind,theme)}:props);
+};
 // Draws again alone when an entry changes: a label that counts seconds would else redraw the whole bar with the gauges each time.
 const Entries=({draw})=>draw(useEntries());
 e.SidebarRail=function SidebarRail({hosts,menu,onSettings,onBeforeNavigate,labels,topInset=0}){
@@ -144,11 +215,9 @@ e.SidebarRail=function SidebarRail({hosts,menu,onSettings,onBeforeNavigate,label
   const iconsOf=page=>plugins.filter(({item,about})=>!!opensPage(about,item.key,true)===page);
   const drawIcon=anchor=>({item,about})=>jsx(r(d[10]).PluginSidebarItem,{group:item.group,section:"footer",presentation:"icon",fallbackAnchorRef:anchor,
     onBeforeNavigate:()=>{if(!about.pops)opens(item.key,about);onBeforeNavigate?.();}},item.key);
-  const isPage=({entry,rows},row)=>opensPage(entry.about,row.id,rows.length===1,row.isActive);
   const pageRowsOf=shown=>shown.flatMap(one=>one.rows.filter(row=>isPage(one,row)).map((row,i)=>({row,isActive:row.isActive??isOpen(one.entry.about,row.id,here),key:one.entry.key+i})));
-  const menuRowsOf=shown=>shown.map(one=>({...one,rows:one.rows.filter(row=>!isPage(one,row))})).filter(one=>one.rows.length||one.drawn);
   React.useEffect(()=>{if(opened&&here[0]===opened.plugin&&Date.now()-opened.at<2000)keepPage(opened.id,here[1]);opened=null;},[pathname]);
-  const park=React.useCallback(node=>{parking=node;if(node)for(const entry of entries)if(!entry.box.isConnected)node.append(entry.box);},[]);
+  const park=React.useCallback(node=>{parking=node;if(node)for(const entry of entries){if(!entry.box.isConnected)node.append(entry.box);for(const {tail} of entry.rows)if(tail&&!tail.isConnected)parkTail(tail);}readMarks();},[]);
   const navigate=()=>{openWorkspaces();r(d[13]).router.push(selected?.serverId&&selected?.workspaceId
     ?r(d[15]).buildHostWorkspaceRoute(selected.serverId,selected.workspaceId):"/");};
   return jsxs(r(d[20]).ScrollView,{testID:"sidebar-icon-rail",showsVerticalScrollIndicator:false,
@@ -162,7 +231,7 @@ e.SidebarRail=function SidebarRail({hosts,menu,onSettings,onBeforeNavigate,label
     // Too many for the height: this part scrolls, the buttons below it stay in view.
     jsx(Entries,{draw:shown=>{const pageRows=pageRowsOf(shown),pageIcons=iconsOf(true);return pageRows.length||pageIcons.length?jsx(r(d[20]).ScrollView,{testID:"sidebar-plugin-pages",showsVerticalScrollIndicator:false,style:{alignSelf:"stretch",flexGrow:0,flexShrink:1,minHeight:Math.min(2,pageRows.length+pageIcons.length)*42-6},
       contentContainerStyle:{alignItems:"center",gap:6},children:[
-      ...pageRows.map(({row,isActive,key})=>jsx(IconButton,{label:row.label,testID:row.testID,size:36,isActive,onPress:row.press,hint:row.tail?jsx(Held,{node:row.tail}):null,
+      ...pageRows.map(({row,isActive,key})=>jsx(IconButton,{label:row.label,testID:row.testID,size:36,isActive,onPress:row.press,hint:row.tail?jsx(Tail,{node:row.tail}):null,
         children:jsx(EntryIcon,{icon:row.icon,label:row.label,size:18,color:isActive?theme.colors.foreground:theme.colors.foregroundMuted})},key)),
       pageIcons.length?jsx(UI.View,{ref:pageAnchor,collapsable:false,style:{alignItems:"center",gap:6},children:pageIcons.map(drawIcon(pageAnchor))},"icons"):null]}):null;}}),
     jsx(UI.View,{style:{flex:1,minHeight:20}}),
@@ -357,7 +426,7 @@ function UsageInfo({source}){
     return()=>{window.removeEventListener("wheel",scroll);window.removeEventListener("keydown",scroll);};
   },[several]);
   if(!several)return jsx(AccountUsage,{source});
-  return jsx(UI.View,{ref:box,testID:"sidebar-cli-usage-accounts",style:{gap:8,maxHeight:"calc(100vh - 48px - 88px*var(--paseo-ui,1))",overflowY:"auto",scrollbarWidth:"none"},children:accounts.map((account,index)=>
+  return jsx(UI.View,{ref:box,testID:"sidebar-cli-usage-accounts",style:{gap:8,maxHeight:"calc(100vh - 54px - 104px*var(--paseo-ui,1))",overflowY:"auto",scrollbarWidth:"none"},children:accounts.map((account,index)=>
     jsx(UI.View,{style:index?{flexShrink:0,borderTopWidth:1,borderTopColor:theme.colors.border,paddingTop:8}:{flexShrink:0},children:jsx(AccountUsage,{source:account,named:true})},account.key))});
 }
 e.UsageInfo=UsageInfo;
@@ -395,6 +464,6 @@ function CliUsage({source,onPress,onRefresh}){
         jsx(Text,{testID:"sidebar-cli-usage-weekly",style:{color:WEEKLY},children:week?.percentText??"—"})]})
     ]})});
   return jsx(UI.View,{onContextMenu:event=>{const touch=event?.nativeEvent??event;if(touch?.pointerType==="touch"||touch?.sourceCapabilities?.firesTouchEvents)return;event?.preventDefault?.();event?.stopPropagation?.();onRefresh?.();},children:jsxs(tooltip.Tooltip,{delayDuration:300,children:[jsx(tooltip.TooltipTrigger,{asChild:true,children:button}),
-    jsx(tooltip.TooltipContent,{side:tipSide(),offset:8,testID:"sidebar-cli-usage-tip",children:jsx(UsageInfo,{source})})]})});
+    jsx(tooltip.TooltipContent,{side:tipSide(),offset:8,testID:"sidebar-cli-usage-tip",children:jsxs(UI.View,{style:{gap:6},children:[jsx(UsageInfo,{source}),jsx(Text,{testID:"sidebar-cli-usage-hint",style:{fontSize:r(990007).ui(12),lineHeight:r(990007).ui(16),color:theme.colors.foregroundMuted},children:Q(i18n,"rmbRefresh")})]})})]})});
 }
 }
